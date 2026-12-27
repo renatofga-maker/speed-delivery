@@ -1255,7 +1255,7 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
 let DB_URL="https://roteador-entregas-imperius-default-rtdb.firebaseio.com";DB_URL=DB_URL.trim().replace(/\/+$/,"");
 const TOMTOM_KEY="FzseR18MGIONvf4gvAp0BN1Wlh1TPDDT"; // opcional: chave gratuita do TomTom melhora muito a busca de endereços
 const FB_KEY="AIzaSyAuGoIbJRJYMDq3KN93dKUbVQjWvGM8aZE",FB_EMAIL="entregas@imperios.app"; // FB_KEY = chave Web do Firebase (ativa o PIN)
-const VER="8.61";try{window.Sentry&&Sentry.setTag&&Sentry.setTag("versao",VER)}catch(_){};
+const VER="8.62";try{window.Sentry&&Sentry.setTag&&Sentry.setTag("versao",VER)}catch(_){};
 const DG={err:(()=>{try{return JSON.parse(localStorage.eDiag||"[]")}catch(e){return[]}})(),gq:0,gf:0,rq:0,rf:0,oq:0,of:0,push:0,pull:0,pf:0,gps:"desligado",gpsTs:0,gpsAcc:0,gpsErr:""};
 function dErr(w,e){try{if(window.Sentry&&Sentry.captureException&&!/rede|network|fetch|offline|sync|erro no app/i.test(String(w))){let x=e instanceof Error?e:new Error(String(w)+": "+(e&&(e.message||e.status)||e));Sentry.captureException(x,{tags:{onde:String(w).slice(0,40)}})}}catch(_){}let m=e==null?"?":typeof e=="object"?(e.message||e.status||JSON.stringify(e)):String(e);DG.err.push({t:Date.now(),w,m:String(m).slice(0,200)});DG.err=DG.err.slice(-30);try{localStorage.eDiag=JSON.stringify(DG.err)}catch(_){}}
 addEventListener("error",e=>dErr("erro no app",(e.message||"")+(e.lineno?" (linha "+e.lineno+")":"")));addEventListener("unhandledrejection",e=>dErr("erro no app",e.reason));
@@ -3635,13 +3635,13 @@ RM[k]={km:kk,min:Math.round(sec/60)};let ks=Object.keys(RM);if(ks.length>12)ks.s
 rcPut(k,pts);if(lg.length==w.length-1)rlPut(k,lg);if(map&&$("#map").offsetParent!==null)drawMap()}
 function rstR(){try{reoBtn()}catch(_){}let e=$("#rstat");if(!e)return;let nx=MV=="nx";e.innerHTML=DS().map(d=>{let s=st(d,0,nx),f=nx?s:st(d,1);if(!f.rt.length)return"";let k=lineKey([ORG(),...f.rt.map(x=>x.c),ORG()]),rp=RC[k],m=RM[k]||(rp?{km:pathKm(rp)}:null),h=m&&m.min?(m.min>=60?Math.floor(m.min/60)+"h"+String(m.min%60).padStart(2,"0"):m.min+" min"):"";return`<div class="rs" style="--c:${COL[d]}"><span class="dot" style="background:${COL[d]}"></span><span class="rsx">${DMd!=null?"":vLine(d,nx)}<b>Motorista ${d+1}</b><small>${s.rt.length?s.rt.length+(s.rt.length==1?" falta":" faltam")+(f.rt.length>s.rt.length?" · "+(f.rt.length-s.rt.length)+(f.rt.length-s.rt.length==1?" feita":" feitas"):""):"✓ todas entregues"}</small><small class="rv">${m?`${m.km.toFixed(1)} km${m.min?" · "+hmT(m.min+s.rt.reduce((a,i)=>a+svc(i),0))+" com as paradas":""}`:RF[k]?"⚠ sem rota pela rua":"⏳ traçando…"}</small></span></div>`}).join("")}
 /* ordem das paradas pela distância real nas ruas (TomTom, computeBestOrder) */
-var RO=(()=>{try{["eRO","eRO2"].forEach(x=>localStorage.removeItem(x));return JSON.parse(localStorage.eRO3||"{}")}catch(e){return{}}})(),RVW=new Set(),RVQ=Promise.resolve(),RCOL=null,ROW=new Set(),ROQ={},ROF=0,LATE=new Set();
+var RO=(()=>{try{/* v8.62: as rotas guardadas antes podiam estar embaralhadas */["eRO","eRO2","eRO3"].forEach(x=>localStorage.removeItem(x));return JSON.parse(localStorage.eRO4||"{}")}catch(e){return{}}})(),RVW=new Set(),RVQ=Promise.resolve(),RCOL=null,ROW=new Set(),ROQ={},ROF=0,LATE=new Set();
 const roKey=(L,s,e)=>s.map(v=>(+v).toFixed(4)).join(",")+(e?">"+e.map(v=>(+v).toFixed(4)).join(","):"")+"|"+L.map(x=>x.id+"@"+x.c[0].toFixed(5)+","+x.c[1].toFixed(5)).sort().join(";");
 /* v7.2: REGRA PRINCIPAL — menor tempo real de ida e volta (urgentes primeiro). A rota só vale depois de 3 checagens.
    Ordem: até 10 paradas testa TODAS as ordens; acima disso, busca com várias partidas. Depois cronometra as 4–5 melhores
    + a melhor ordem do próprio TomTom nas ruas reais; a mais rápida vence. Checagem 2: trocas e mudanças de lugar com os
    tempos reais; sem cruzar o próprio caminho. Checagem 3: cada parada uma vez, km/min refeitos, Waze de cada parada. */
-const roSave=()=>{let ks=Object.keys(RO);if(ks.length>60)ks.slice(0,ks.length-60).forEach(x=>{delete RO[x]});try{localStorage.eRO3=JSON.stringify(RO)}catch(e){}};
+const roSave=()=>{let ks=Object.keys(RO);if(ks.length>60)ks.slice(0,ks.length-60).forEach(x=>{delete RO[x]});try{localStorage.eRO4=JSON.stringify(RO)}catch(e){}};
 const lenM=(t,M,E)=>{let s=M[0][t[0]];for(let i=0;i<t.length-1;i++)s+=M[t[i]][t[i+1]];return s+M[t[t.length-1]][E]};
 function lsM(t,M,E){t=t.slice();let n=t.length,best=lenM(t,M,E),imp=1,pass=0;while(imp&&pass++<40){imp=0;
  for(let i=0;i<n-1;i++)for(let j=i+1;j<n;j++){let u=t.slice(0,i).concat(t.slice(i,j+1).reverse(),t.slice(j+1)),l=lenM(u,M,E);if(l<best-1e-9){t=u;best=l;imp=1}}
@@ -3658,15 +3658,17 @@ function cdM(n,M,E){let C=new Map(),add=t=>{let k=t.join(",");if(!C.has(k))C.set
  return[...C.values()].sort((a,b)=>a.l-b.l)}
 const segX=(a,b,c,d)=>{const sm=(p,q)=>Math.abs(p[0]-q[0])<1e-7&&Math.abs(p[1]-q[1])<1e-7;if(sm(a,c)||sm(a,d)||sm(b,c)||sm(b,d))return false;const o=(p,q,r)=>{let v=(q[1]-p[1])*(r[0]-q[0])-(q[0]-p[0])*(r[1]-q[1]);return Math.abs(v)<1e-14?0:v>0?1:2};return o(a,b,c)!=o(a,b,d)&&o(c,d,a)!=o(c,d,b)};
 const crossN=(seq,P)=>{let X=0;for(let a=0;a<seq.length-1;a++)for(let b=a+2;b<seq.length-1;b++)if(segX(P[seq[a]],P[seq[a+1]],P[seq[b]],P[seq[b+1]]))X++;return X};
+/* v8.62: a resposta do computeBestOrder vinha lida ao contrário (posição ↔ parada) e a rota saía embaralhada, com o km da rota boa. Agora lê nos dois sentidos e fica com o mais curto; ordem bem mais longa que a do app (1,3×) é descartada */
+function ttOrd(q,n,M,E,ref){let ok=t=>t.length==n&&new Set(t).size==n&&t.every(i=>i>=1&&i<=n),rd=(a,b)=>(q||[]).slice().sort((x,y)=>x[a]-y[a]).map(x=>x[b]+1),L=[rd("providedIndex","optimizedIndex"),rd("optimizedIndex","providedIndex")].filter(ok).map(t=>({t,l:lenM(t,M,E)})).sort((a,b)=>a.l-b.l);return L.length&&L[0].l<=ref*1.3?L[0].t:null}
 async function TT(w,best){let dk=today(),c=(localStorage.eROd||"").split("|"),n=c[0]==dk?+c[1]||0:0;if(n>=1500)throw"limite";localStorage.eROd=dk+"|"+(n+1);DG.oq++;
  let j=await F(`https://api.tomtom.com/routing/1/calculateRoute/${ttPts(w)}/json?key=${TOMTOM_KEY}&travelMode=car&traffic=false&routeType=fastest${best?"&computeBestOrder=true":""}`),r=j.routes[0];
- return{sec:r.summary.travelTimeInSeconds,km:r.summary.lengthInMeters/1000,legs:(r.legs||[]).map(l=>l.summary?l.summary.travelTimeInSeconds:null),ow:best?(j.optimizedWaypoints||[]).slice().sort((a,b)=>a.optimizedIndex-b.optimizedIndex).map(x=>x.providedIndex+1):null}}
+ return{sec:r.summary.travelTimeInSeconds,km:r.summary.lengthInMeters/1000,legs:(r.legs||[]).map(l=>l.summary?l.summary.travelTimeInSeconds:null),ow:best?j.optimizedWaypoints||[]:null}}
 async function rv(k,L,s,e){e=e||ORG();let n=L.length,P=[s,...L.map(x=>x.c),e],E=n+1,M=P.map(a=>P.map(b=>km(a,b))),C=cdM(n,M,E),pk=C.slice(0,4),rb=C[0].t.slice().reverse().join(",");
  if(!pk.some(c=>c.t.join(",")==rb))pk.push({t:C[0].t.slice().reverse()});else if(C[4])pk.push(C[4]);
  let T=[],calls=0,legT={},f=0;const H=()=>P.map((_,a)=>P.map((_,b)=>legT[a+">"+b]!=null?legT[a+">"+b]:M[a][b]*f));
  const time=async t=>{let r=await TT([s,...t.map(i=>P[i]),e]);calls++;await sl(150);let q=[0,...t,E];r.legs.forEach((v,x)=>{if(v!=null)legT[q[x]+">"+q[x+1]]=v});let o={t,sec:r.sec,km:r.km};T.push(o);return o};
  for(const c of pk){try{await time(c.t)}catch(x){if(x=="limite")return}}
- try{let r=await TT(P,true);calls++;if(r.ow&&r.ow.length==n&&new Set(r.ow).size==n&&r.ow.every(i=>i>=1&&i<=n))T.push({t:r.ow,sec:r.sec,km:r.km,tt:1})}catch(x){}
+ try{let r=await TT(P,true);calls++;let o=ttOrd(r.ow,n,M,E,C[0].l);if(o)T.push({t:o,sec:r.sec,km:r.km,tt:1})}catch(x){}
  if(!T.length){RO[k]={bad:1,ts:Date.now()};roSave();R();return}
  T.sort((a,b)=>a.sec-b.sec);let W=T[0],tried=new Set(T.map(x=>x.t.join(",")));f=T.reduce((a,x)=>a+x.sec,0)/Math.max(1e-6,T.reduce((a,x)=>a+lenM(x.t,M,E),0));
  /* checagem 2: trocar e mudar paradas de lugar usando os tempos reais; só fica com a mudança se o TomTom confirmar que é mais rápida */
