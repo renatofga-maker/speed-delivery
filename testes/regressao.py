@@ -353,10 +353,10 @@ teste('BAKOK', '8.03', 'Importar backup: recusa arquivo que não é backup do ap
 
 # ---------- v8.70 ----------
 teste('DEITADO', '8.70', 'Celular deitado navegando: instrução numa caixa à esquerda, endereço numa caixa à direita, botões em linha embaixo sem se sobrepor nem entrar nas caixas; van livre no meio', 'index.html?m=1',
-      "(async()=>{"+MK+"S.items=[mk('A',1,{rua:'Rua Babi Exemplo',num:'372',cli:'Cliente Teste'})];S.trip=[1,1];S.out=[true,false];save();setTab('map');let a=st(0).rt[0];MYP={la:a.c[0]-.01,lo:a.c[1],ac:5,sp:0,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();drawMe();"+W(1200)+"drawMe();"+W(300)+
+      "(async()=>{"+MK+"S.items=[mk('A',1,{rua:'Rua Doutor Joaquim Exemplo Comprido de Toledo',num:'1372',cli:'Livraria e Papelaria Comercial Exemplo'})];S.trip=[1,1];S.out=[true,false];save();setTab('map');let a=st(0).rt[0];MYP={la:a.c[0]-.01,lo:a.c[1],ac:5,sp:0,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();drawMe();"+W(1200)+"drawMe();"+W(300)+
       "let R=e=>e.getBoundingClientRect(),nb=R(document.querySelector('#navb')),mb=R(document.querySelector('#mebar')),B=[...document.querySelectorAll('#trb,#ovb,#nsty button')].filter(e=>e.offsetWidth).map(R);"
       "let cx=(x,y)=>x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1;"
-      "return [nb.left<1&&nb.height>=319&&nb.width<=200,mb.right>692&&mb.height>=319&&mb.width<=200,B.length>=5&&B.every(r=>r.left>=nb.right&&r.right<=mb.left&&r.bottom<=320&&r.top>240),B.every((r,i)=>B.every((q,j)=>i==j||!cx(r,q))),Math.abs(NAVCY-160)<3,document.documentElement.scrollWidth<=693].join()})()",
+      "return [nb.left<=9&&nb.height<200&&nb.width<=160,mb.right>=684&&mb.top<=9&&Math.abs(mb.top-nb.top)<2&&mb.height<250&&mb.width<=160&&[...document.querySelectorAll('#mebar>span,#mebar>span>*,#navb')].every(e=>e.scrollHeight<=e.clientHeight+2),B.length>=5&&B.every(r=>r.left>=nb.right&&r.right<=mb.left&&r.bottom<=320&&r.top>240),B.every((r,i)=>B.every((q,j)=>i==j||!cx(r,q))),Math.abs(NAVCY-160)<3,document.documentElement.scrollWidth<=693].join()})()",
       r'^true,true,true,true,true,true$', vw=693, vh=320)
 
 # ---------- v8.69 ----------
