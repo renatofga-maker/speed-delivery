@@ -351,6 +351,12 @@ teste('TRIPMAP', '8.03', 'Ask AI › Viagens no mapa: o mapa da viagem desenha (
 teste('BAKOK', '8.03', 'Importar backup: recusa arquivo que não é backup do app (ex.: cópia do Firebase) e aceita o "Baixar backup completo"', 'index.html',
       "[okBak({}),okBak([]),okBak({gc:{},cli:{}}),okBak({items:[],day:'x'}),okBak(JSON.parse(JSON.stringify(S)))].join(',')", r'^false,false,false,false,true$')
 
+# ---------- v8.69 ----------
+teste('LADO', '8.69', 'Navegação avisa a ~100 m se o destino fica à direita ou à esquerda (uma vez só, depois da última curva; pino em cima da rua não arrisca)', 'index.html?m=1',
+      "(()=>{let said=[];navSay=t=>said.push(t);NVL='en';let P=[[-21.2,-50.44],[-21.198,-50.44]],go=(c,o,ins)=>{MEL={pts:P,ins:ins||[],said:{}};for(;o<215;o+=9)nvSide({c},{o,d:0})},E=[-21.198,-50.4398],W=[-21.198,-50.4402];"
+      "go(E,0);go(W,0);go([-21.198,-50.44],0);go(E,0,[{m:'TURN_LEFT',o:180}]);NVL='pt';go(E,0,[{m:'ARRIVE_LEFT',o:221}]);return said.join(' | ')})()",
+      r'^In 100 metres, your destination will be on the right\. \| In 100 metres, your destination will be on the left\. \| Your destination is on the right\. \| Em 100 metros, o seu destino estará à esquerda\.$')
+
 # ---------- v8.04 ----------
 teste('VOZMIN', '8.04', 'Voz econômica: percorrendo 400 m até uma curva fala só 2 vezes (300 m e 50 m); rota recalculada não repete; chegada e "siga em frente" não falam', 'index.html?m=1',
       "(()=>{let said=[];navSay=t=>said.push(t);NVL='pt';let S1={},n={m:'TURN_RIGHT',o:400,p:'a'},x={m:'TURN_LEFT',o:440,p:'b'};for(let d=400;d>3;d-=11)nvCall(n,d,x,S1,0);for(let d=250;d>3;d-=11)nvCall({...n},d,{...x},S1,3);"
