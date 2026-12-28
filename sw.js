@@ -1,7 +1,7 @@
-const V="8.63",C="entregas-v"+V,T="entregas-tiles",TH=["server.arcgisonline.com","basemaps.cartocdn.com","tile.openstreetmap.org"];let puts=0;
+const V="8.64",C="entregas-v"+V,T="entregas-tiles",TH=["server.arcgisonline.com","basemaps.cartocdn.com","tile.openstreetmap.org"];let puts=0;
 const isTile=u=>TH.some(h=>u.host==h||u.host.endsWith("."+h))||((u.host=="api.tomtom.com"||u.host.endsWith(".api.tomtom.com"))&&u.pathname.startsWith("/map/"));
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./index.html"])).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=C&&n!=T&&n!="entregas-voz").map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
+self.addEventListener("activate",e=>{/* v8.64: as ruas, o mapa e os ícones já guardados passam para a versão nova: se a internet cair logo depois de atualizar, o app abre completo */e.waitUntil(caches.keys().then(async k=>{const c=await caches.open(C);for(const n of k)if(n!=C&&/^entregas-v\d/.test(n)){const o=await caches.open(n);for(const r of await o.keys())if(!await c.match(r)){const m=await o.match(r);if(m)await c.put(r,m).catch(()=>{})}}return k}).catch(()=>caches.keys()).then(k=>Promise.all(k.filter(n=>n!=C&&n!=T&&n!="entregas-voz").map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener("message",e=>{if(e.data=="ver"&&e.source)e.source.postMessage({ver:V});if(e.data=="skip")self.skipWaiting()});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!="GET")return;const u=new URL(r.url);if(u.pathname.endsWith(".mp4"))return;/* v8.63: o vídeo do tutorial vai direto (o celular pede em pedaços) e não ocupa a memória do app */
 if(u.origin==location.origin){/* v8.58: página de erro do GitHub (404, 429, 5xx) nunca aparece no lugar do app nem fica guardada: vale a cópia do celular */
