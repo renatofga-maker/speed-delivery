@@ -351,6 +351,14 @@ teste('TRIPMAP', '8.03', 'Ask AI › Viagens no mapa: o mapa da viagem desenha (
 teste('BAKOK', '8.03', 'Importar backup: recusa arquivo que não é backup do app (ex.: cópia do Firebase) e aceita o "Baixar backup completo"', 'index.html',
       "[okBak({}),okBak([]),okBak({gc:{},cli:{}}),okBak({items:[],day:'x'}),okBak(JSON.parse(JSON.stringify(S)))].join(',')", r'^false,false,false,false,true$')
 
+# ---------- v8.70 ----------
+teste('DEITADO', '8.70', 'Celular deitado navegando: instrução numa caixa à esquerda, endereço numa caixa à direita, botões em linha embaixo sem se sobrepor nem entrar nas caixas; van livre no meio', 'index.html?m=1',
+      "(async()=>{"+MK+"S.items=[mk('A',1,{rua:'Rua Babi Exemplo',num:'372',cli:'Cliente Teste'})];S.trip=[1,1];S.out=[true,false];save();setTab('map');let a=st(0).rt[0];MYP={la:a.c[0]-.01,lo:a.c[1],ac:5,sp:0,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();drawMe();"+W(1200)+"drawMe();"+W(300)+
+      "let R=e=>e.getBoundingClientRect(),nb=R(document.querySelector('#navb')),mb=R(document.querySelector('#mebar')),B=[...document.querySelectorAll('#trb,#ovb,#nsty button')].filter(e=>e.offsetWidth).map(R);"
+      "let cx=(x,y)=>x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1;"
+      "return [nb.left<1&&nb.height>=319&&nb.width<=200,mb.right>692&&mb.height>=319&&mb.width<=200,B.length>=5&&B.every(r=>r.left>=nb.right&&r.right<=mb.left&&r.bottom<=320&&r.top>240),B.every((r,i)=>B.every((q,j)=>i==j||!cx(r,q))),Math.abs(NAVCY-160)<3,document.documentElement.scrollWidth<=693].join()})()",
+      r'^true,true,true,true,true,true$', vw=693, vh=320)
+
 # ---------- v8.69 ----------
 teste('LADO', '8.69', 'Navegação avisa a ~100 m se o destino fica à direita ou à esquerda (uma vez só, depois da última curva; pino em cima da rua não arrisca)', 'index.html?m=1',
       "(()=>{let said=[];navSay=t=>said.push(t);NVL='en';let P=[[-21.2,-50.44],[-21.198,-50.44]],go=(c,o,ins)=>{MEL={pts:P,ins:ins||[],said:{}};for(;o<215;o+=9)nvSide({c},{o,d:0})},E=[-21.198,-50.4398],W=[-21.198,-50.4402];"
