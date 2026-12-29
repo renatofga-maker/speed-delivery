@@ -675,6 +675,16 @@ teste('VOZGPS', '0.60', 'Voz avisa GPS perdido (com o carro andando) e quando vo
       "let n=Date.now();NVL='pt';NAVON=1;MYP={la:o[0],lo:o[1],sp:10,ts:n};gpsSay(n+3000);gpsSay(n+25000);gpsSay(n+30000);MYP.ts=n+31000;gpsSay(n+32000);z.push(s.join('|'));NVLAST='Vire à direita.';veTap();let v=Object.values(veS().d)[0];z.push(v.fala,v.la);NAVON=0;return z.join(' # ')})()",
       r'^Sinal de GPS perdido\.\|GPS de volta\. # Vire à direita\. # -21\.2$', vw=320, vh=693)
 
+teste('PLACASMAPA', '0.61', 'Navegação mostra no mapa a placa de lombada e de radar que ficam na rota (fora da rota não)', 'index.html?m=1&leaflet=real',
+      "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms)),P=y=>[o[0]+y/110574,o[1]];window.meRoute=()=>{};window.luSync=()=>{};window.paLoad=()=>{};S.items=[mk('A',1,{c:P(800)})];S.trip=[1,1];S.out=[Date.now(),0];save();setTab('map');"+
+      "let t=paTile(o),far=[P(300)[0],o[1]+.002];PAT={};PAB={};for(const k of[t,paTile(P(800))]){PAT[k]=[];PAB[k]=[]}PAB[t]=[[...P(200),'lomba'],[...P(500),'radar'],[...far,'lomba']];MEL={id:'A',pts:[P(0),P(800)],km:.8,min:2,ins:[],said:{},from:o,ts:Date.now(),st0:''};MYP={la:P(20)[0],lo:o[1],ac:5,sp:5,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();await w(600);drawMe();await w(300);"+
+      "return [...document.querySelectorAll('#map .sgn')].map(e=>e.dataset.s).sort().join()})()",
+      r'^lomba,radar$', vw=320, vh=693)
+
+teste('SEMTEMPO', '0.61', 'Não entregue tem o motivo "Não deu tempo" e ele fica anotado', 'index.html?m=1',
+      "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms));S.items=[mk('A',1),mk('B',2)];S.trip=[1,1];save();notDel(S.items[0]);[...document.querySelectorAll('#shB button')].find(b=>b.textContent=='Não deu tempo').click();await w(200);return S.items.find(i=>i.id=='A').ne.r+' '+I18N.get('Não deu tempo')})()",
+      r'^Não deu tempo Not enough time$')
+
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
       "MEL={id:'A',pts:[P(0,0),P(0,400),P(300,400)],km:.7,min:2,ins:[{o:400,m:'TURN_RIGHT',t:'Vire',st:'Rua B'}],from:o,ts:Date.now(),st0:'',said:{}};MYP={la:P(0,300)[0],lo:P(0,300)[1],ac:5,sp:12,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();await w(400);"
