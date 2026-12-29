@@ -23,7 +23,7 @@ Reply in the language of his last message.
 ## Publish (after Renato confirms)
 1. `git pull -q` first (other sessions push too).
 2. Change code; add a test to `testes/regressao.py` for each fix.
-3. Bump `const VER` in index.html AND `V` in sw.js (same number).
+3. Bump `const VER` in index.html AND `V` in sw.js (same number). Numbering restarted at 0.57 on 2026-12-29 (the old 8.77); next is 0.58, then up to 1.00.
 4. `node --check` the inline JS and sw.js; run `python testes/rapido.py` (all tests, in parallel; use the Python that has Playwright): all must be ok.
 5. Commit as renatofga-maker, push to main, check the Pages deploy finished.
 6. Report in 2–4 lines: what changed and how to see it on the phone.
