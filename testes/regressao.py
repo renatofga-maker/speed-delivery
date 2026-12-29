@@ -603,8 +603,8 @@ teste('VOZMUDA', '8.72', 'Voz muda no iPhone: som suspenso espera o toque (sem t
 teste('ROTATORIA', '8.72', 'Instrução do mapa diz rotatória, nunca rotunda', 'index.html',
       "(()=>[brVia('Na rotunda, saia na segunda saída')=='Na rotatória, saia na segunda saída',brVia('Rotunda à frente')=='Rotatória à frente',brVia()=='',/t:brVia\\(i\\.message\\)/.test([...document.scripts].map(s=>s.textContent).join(''))].map(Number).join(''))()", r'^1{4}$')
 
-teste('TRANSITO', '8.72', 'Aviso de trânsito parado no mapa usa o semáforo, não um carro', 'index.html',
-      "(()=>{let d=document.createElement('div');d.className='avm aut';d.dataset.t='t';document.body.appendChild(d);return getComputedStyle(d,'::before').content})()", r'^"🚦"$')
+teste('TRANSITO', '8.72', 'Aviso de trânsito parado no mapa usa o triângulo de perigo', 'index.html',
+      "(()=>{let d=document.createElement('div');d.className='avm aut';d.dataset.t='t';document.body.appendChild(d);return getComputedStyle(d,'::before').content})()", r'^"⚠️"$')
 
 teste('VOZLONGE', '8.73', 'Trecho de 1 km ou mais: a voz diz para seguir nesta via por X km (de meio em meio), uma vez só, depois de passar a curva; nos dois idiomas', 'index.html',
       "(()=>{let z=[],s=[];navSay=t=>s.push(t);MEL={ins:[{o:500,m:'TURN_LEFT',p:'a'},{o:3000,m:'TURN_RIGHT',p:'b'},{o:3600,m:'ARRIVE',p:'c'}],said:{}};NVL='pt';nvLong({o:100});nvLong({o:520});nvLong({o:560});nvLong({o:900});nvLong({o:3100});z.push(s.join('|'));s=[];MEL={ins:[{o:1100,m:'ARRIVE',p:'c'}],said:{}};NVL='en';nvLong({o:0});z.push(s.join('|'),nvKmTxt(1600,true),nvKmTxt(2000,false),nvAll('pt').includes(nvKmTxt(1500,false)));return z.join(' # ')})()",
@@ -657,6 +657,11 @@ teste('LADOCURB', '0.58', 'Rota da navegação pede para chegar do lado da calç
 teste('LADOCHEG', '0.58', 'Ao chegar, se o lado ainda não foi dito, a voz diz direita ou esquerda junto com "Você chegou"', 'index.html?m=1',
       "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms)),s=[],P=y=>[o[0]+y/110574,o[1]];window.navSay=t=>s.push(t);window.meRoute=()=>{};S.items=[mk('A',1,{c:P(200)})];S.trip=[1,1];S.out=[Date.now(),0];save();setTab('map');MEL={id:'A',pts:[P(0),P(200)],km:.2,min:1,ins:[{o:200,m:'ARRIVE_LEFT'}],said:{},from:o,ts:Date.now(),st0:''};MYP={la:P(180)[0],lo:o[1],ac:5,sp:3,ts:Date.now()};NVL='pt';NAVON=1;navUpd();await w(100);return s.join('|')})()",
       r'^Você chegou\. O seu destino está à esquerda\.$')
+
+teste('MOTOREG', '0.59', 'Motorista tem o botão + e registra uma entrega que entra na rota dele', 'index.html?m=1',
+      "(async()=>{let w=ms=>new Promise(r=>setTimeout(r,ms)),z=[];S.items=[];save();R();setTab('rotas');await w(200);let f=document.querySelector('#tabs .fab');z.push(!!f&&getComputedStyle(f).display!='none');f.click();await w(400);z.push(document.querySelector('#fsheet').classList.contains('on'),document.documentElement.scrollWidth<=320);"+
+      "$('#cli').value='Cliente Teste';$('#rua').value='Rua Alfa';$('#num').value='120';$('#go').click();await w(900);let i=S.items.find(x=>x.cli=='Cliente Teste');z.push(!!i&&i.drv==0);return z.map(Number).join('')})()",
+      r'^1{4}$', vw=320, vh=693)
 
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
