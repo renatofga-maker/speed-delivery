@@ -649,6 +649,15 @@ teste('ALMOCOMOT', '8.77', 'Motorista: botão de almoço; com ele ligado, sair d
       "let far=[o[0]+.006,o[1]],go=()=>{MYP={la:far[0],lo:far[1],ac:5,sp:8,ts:Date.now()};arrChk()};LASTIN=Date.now();go();z.push(!S.out[0]);b().click();await w(200);z.push(!onLunch(0));LASTIN=Date.now();go();z.push(!!S.out[0]);return z.map(Number).join('')})()",
       r'^1{8}$', vw=320, vh=693)
 
+teste('LADOCURB', '0.58', 'Rota da navegação pede para chegar do lado da calçada; pino em cima da rua usa o ponto do número para saber o lado', 'index.html?m=1',
+      "(async()=>{"+MK+"window.drawMe=()=>{};let U=[],P=y=>[o[0]+y/110574,o[1]],E=[o[0]+200/110574,o[1]+8/(111320*Math.cos(o[0]*RD))];window.fetch=async u=>{u=String(u);U.push(u);let R=v=>new Response(JSON.stringify(v),{headers:{'content-type':'application/json'}});if(u.includes('/geocode/'))return R({results:[{position:{lat:E[0],lon:E[1]}}]});return R({routes:[{summary:{lengthInMeters:200,travelTimeInSeconds:60},legs:[{points:[{latitude:P(0)[0],longitude:o[1]},{latitude:P(200)[0],longitude:o[1]}]}],guidance:{instructions:[]}}]})};"+
+      "let x=mk('A',1,{c:P(200)});S.items=[x];MYP={la:P(0)[0],lo:o[1],ts:Date.now()};MEL=null;MELB=0;await meRoute(x);let R1=U.filter(u=>u.includes('calculateRoute'));return [R1.length,R1.every(u=>u.includes('arrivalSidePreference=curbSide')),!!MEL.sc,nvSideOf(MEL,MEL.sc)].join(' ')})()",
+      r'^2 true true RIGHT$')
+
+teste('LADOCHEG', '0.58', 'Ao chegar, se o lado ainda não foi dito, a voz diz direita ou esquerda junto com "Você chegou"', 'index.html?m=1',
+      "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms)),s=[],P=y=>[o[0]+y/110574,o[1]];window.navSay=t=>s.push(t);window.meRoute=()=>{};S.items=[mk('A',1,{c:P(200)})];S.trip=[1,1];S.out=[Date.now(),0];save();setTab('map');MEL={id:'A',pts:[P(0),P(200)],km:.2,min:1,ins:[{o:200,m:'ARRIVE_LEFT'}],said:{},from:o,ts:Date.now(),st0:''};MYP={la:P(180)[0],lo:o[1],ac:5,sp:3,ts:Date.now()};NVL='pt';NAVON=1;navUpd();await w(100);return s.join('|')})()",
+      r'^Você chegou\. O seu destino está à esquerda\.$')
+
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
       "MEL={id:'A',pts:[P(0,0),P(0,400),P(300,400)],km:.7,min:2,ins:[{o:400,m:'TURN_RIGHT',t:'Vire',st:'Rua B'}],from:o,ts:Date.now(),st0:'',said:{}};MYP={la:P(0,300)[0],lo:P(0,300)[1],ac:5,sp:12,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();await w(400);"
