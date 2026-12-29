@@ -24,7 +24,7 @@ Reply in the language of his last message.
 1. `git pull -q` first (other sessions push too).
 2. Change code; add a test to `testes/regressao.py` for each fix.
 3. Bump `const VER` in index.html AND `V` in sw.js (same number).
-4. `node --check` the inline JS and sw.js; run `python3 testes/regressao.py`: all must be ok.
+4. `node --check` the inline JS and sw.js; run `python testes/rapido.py` (all tests, in parallel; use the Python that has Playwright): all must be ok.
 5. Commit as renatofga-maker, push to main, check the Pages deploy finished.
 6. Report in 2–4 lines: what changed and how to see it on the phone.
 

@@ -2,7 +2,8 @@
 
 Antes de publicar qualquer versão nova:
 
-    python3 testes/regressao.py
+    python3 testes/rapido.py          (todos, em paralelo)
+    python3 testes/regressao.py       (um por vez, ou só os códigos pedidos)
 
 Cada linha protege uma correção que já foi feita (com a versão em que entrou).
 Se alguma der FALHOU, a mudança nova quebrou algo que funcionava: corrigir antes de publicar.

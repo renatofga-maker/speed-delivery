@@ -595,6 +595,17 @@ teste('VOZVOLTA', '8.38', 'Voz da navegação volta sozinha: som interrompido (l
       "mode='dead';AC.bad=1;AC.state='interrupted';log=[];els=[];navSay('T',['a']);await w(()=>els.length);z.push(els.length==1,sp==0,!NVBAD);elOk=0;els=[];navSay('T',['a']);await w(()=>sp);z.push(sp==1,!!NVBAD,nvIco()=='⚠️');"
       "mode='ok';elOk=1;AC.bad=0;let b=document.createElement('button');b.dataset.a='navvoz';document.body.appendChild(b);b.dispatchEvent(new Event('touchend',{bubbles:true}));"+W(250)+"b.click();"+W(700)+"z.push(NVOZ===true,!NVBAD,nvIco()=='🔊');navAudio(0);z.push(!NVKP,AC.state=='suspended');return z.map(Number).join('')})()", r'^1{19}$')
 
+teste('VOZMUDA', '8.72', 'Voz muda no iPhone: som suspenso espera o toque (sem trocar de contexto); o toque libera o som e o <audio> de reserva', 'index.html?m=1',
+      "(async()=>{let z=[],made=0,tap=0,ok=0,els=0,w=ms=>new Promise(r=>setTimeout(r,ms));class F{constructor(){made++;this.state='suspended';this.t0=Date.now();this.sampleRate=8000}get currentTime(){return this.state=='running'?(Date.now()-this.t0)/1000:0}resume(){if(tap){this.state='running';return Promise.resolve()}return new Promise(()=>{})}suspend(){this.state='suspended';return Promise.resolve()}close(){this.state='closed';return Promise.resolve()}createBuffer(){return{}}createBufferSource(){return{connect(){},stop(){},start(){}}}}"
+      "window.AudioContext=F;AC=null;NVWA=true;NVOZ=true;NAVON=1;HTMLMediaElement.prototype.play=function(){els++;if(tap)ok=1;return ok?Promise.resolve():Promise.reject(new Error('no'))};"
+      "z.push(await nvWake()===false,made==1,AC.state=='suspended');tap=1;document.body.dispatchEvent(new Event('touchend',{bubbles:true}));tap=0;await w(1200);z.push(AC.state=='running',made==1,els>=1,NVEL==1,await nvWake()===true);return z.map(Number).join('')})()", r'^1{8}$')
+
+teste('ROTATORIA', '8.72', 'Instrução do mapa diz rotatória, nunca rotunda', 'index.html',
+      "(()=>[brVia('Na rotunda, saia na segunda saída')=='Na rotatória, saia na segunda saída',brVia('Rotunda à frente')=='Rotatória à frente',brVia()=='',/t:brVia\\(i\\.message\\)/.test([...document.scripts].map(s=>s.textContent).join(''))].map(Number).join(''))()", r'^1{4}$')
+
+teste('TRANSITO', '8.72', 'Aviso de trânsito parado no mapa usa o semáforo, não um carro', 'index.html',
+      "(()=>{let d=document.createElement('div');d.className='avm aut';d.dataset.t='t';document.body.appendChild(d);return getComputedStyle(d,'::before').content})()", r'^"🚦"$')
+
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
       "MEL={id:'A',pts:[P(0,0),P(0,400),P(300,400)],km:.7,min:2,ins:[{o:400,m:'TURN_RIGHT',t:'Vire',st:'Rua B'}],from:o,ts:Date.now(),st0:'',said:{}};MYP={la:P(0,300)[0],lo:P(0,300)[1],ac:5,sp:12,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();await w(400);"
