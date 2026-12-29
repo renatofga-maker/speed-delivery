@@ -624,6 +624,22 @@ teste('TOQUENUM', '8.74', 'Motorista toca no número de uma entrega no mapa e a 
       "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms)),ids=[];window.navGo=id=>ids.push(id);S.items=[mk('A',1),mk('B',1)];S.trip=[1,1];S.out=[Date.now(),0];save();setTab('map');R();await w(600);let M=[...document.querySelectorAll('#map .mk')];M.forEach(e=>e.click());await w(200);return M.length+' '+ids.sort().join()})()",
       r'^2 A,B$')
 
+teste('PAREOSM', '8.75', 'Três ou mais placas de PARE seguidas na rota: a voz avisa uma vez; placa da rua que cruza não conta', 'index.html?m=1',
+      "(()=>{let s=[];window.paSay=(l,a)=>s.push(nvPaTxt(l,a,0));window.luSync=()=>{};PAT={};let o=[-21.20,-50.45],P=y=>[o[0]+y/110574,o[1]],t=paTile(o),sg=(y,b)=>[...P(y),b];"+
+      "PAT[t]=[sg(100,0),sg(200,2),sg(300,178),sg(400,90),sg(900,0)];PAT[paTile(P(900))]=PAT[t];MEL={pts:[P(0),P(1000)],ins:[],said:{},st0:'Rua A'};MYP={la:P(0)[0],lo:o[1],sp:8};paS().d={};nvPare({o:0});nvPare({o:40});nvPare({o:150});let n=paRoute(MEL).length;"+
+      "let c=paParse({elements:[{type:'node',id:1,lat:P(5)[0],lon:o[1]},{type:'way',nodes:[2,1,3],geometry:[{lat:P(0)[0],lon:o[1]},{lat:P(5)[0],lon:o[1]},{lat:P(10)[0],lon:o[1]}]}]});return [s.join('|'),n,c.length,c[0][2]].join(' # ')})()",
+      r'^Atenção: várias paradas obrigatórias nos próximos 300 metros\. # 4 # 1 # 0$')
+
+teste('PAREBOTAO', '8.75', 'Botão PARE na navegação: salva a rua para todos, a voz avisa na próxima vez e tocar de novo retira', 'index.html?m=1',
+      "(()=>{let s=[],z=[];window.paSay=(l,a)=>s.push(a+' '+(l>=500));window.luSync=()=>{};PAT={};let o=[-21.20,-50.45],P=y=>[o[0]+y/110574,o[1]];PAT[paTile(o)]=[];paS().d={};MEL={pts:[P(0),P(1500)],ins:[],said:{},st0:'Rua A'};MYP={la:P(300)[0],lo:o[1],sp:8};"+
+      "paTap();z.push(paMarks().length,paMarks()[0][1].st);MEL.said={};nvPare({o:0});nvPare({o:200});z.push(s.join('|'));MYP.la=P(350)[0];paTap();z.push(paMarks().length,Object.keys(paS().d).length);return z.join(' # ')})()",
+      r'^1 # Rua A # 1 true # 0 # 1$')
+
+teste('ULTIMAMV', '8.75', 'Última parada para a próxima viagem: pede o motivo, passa junto com as não entregues e fecha a viagem, sem sair direto para a próxima', 'index.html?m=1',
+      "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms)),z=[];S.items=[mk('A',1,{done:true,doneTs:Date.now()-9e5}),mk('B',2),mk('C',3,{rd:2,ne:{r:'Fechado para almoço',t:1,ts:Date.now()},pri:true})];S.trip=[1,1];S.out=[Date.now(),0];save();"+
+      "tripMv(S.items.find(i=>i.id=='B'),1);await w(100);let b=[...document.querySelectorAll('#shB button')];z.push(b.length,!!SHC);b[0].click();await w(300);let B=S.items.find(i=>i.id=='B');z.push(S.trip[0],!!S.out[0],S.items.filter(i=>i.drv==0&&cur(i)&&!i.done).length,B.mvr.r,S.items.some(i=>i.id=='A'),S.hist.length);return z.join(' | ')})()",
+      r'^4 \| true \| 2 \| false \| 2 \| Meu horário de almoço \| false \| 1$')
+
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
       "MEL={id:'A',pts:[P(0,0),P(0,400),P(300,400)],km:.7,min:2,ins:[{o:400,m:'TURN_RIGHT',t:'Vire',st:'Rua B'}],from:o,ts:Date.now(),st0:'',said:{}};MYP={la:P(0,300)[0],lo:P(0,300)[1],ac:5,sp:12,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();await w(400);"
