@@ -606,6 +606,24 @@ teste('ROTATORIA', '8.72', 'Instrução do mapa diz rotatória, nunca rotunda', 
 teste('TRANSITO', '8.72', 'Aviso de trânsito parado no mapa usa o semáforo, não um carro', 'index.html',
       "(()=>{let d=document.createElement('div');d.className='avm aut';d.dataset.t='t';document.body.appendChild(d);return getComputedStyle(d,'::before').content})()", r'^"🚦"$')
 
+teste('VOZLONGE', '8.73', 'Trecho de 1 km ou mais: a voz diz para seguir nesta via por X km (de meio em meio), uma vez só, depois de passar a curva; nos dois idiomas', 'index.html',
+      "(()=>{let z=[],s=[];navSay=t=>s.push(t);MEL={ins:[{o:500,m:'TURN_LEFT',p:'a'},{o:3000,m:'TURN_RIGHT',p:'b'},{o:3600,m:'ARRIVE',p:'c'}],said:{}};NVL='pt';nvLong({o:100});nvLong({o:520});nvLong({o:560});nvLong({o:900});nvLong({o:3100});z.push(s.join('|'));s=[];MEL={ins:[{o:1100,m:'ARRIVE',p:'c'}],said:{}};NVL='en';nvLong({o:0});z.push(s.join('|'),nvKmTxt(1600,true),nvKmTxt(2000,false),nvAll('pt').includes(nvKmTxt(1500,false)));return z.join(' # ')})()",
+      r'^Siga nesta via por 2 quilômetros e meio\. # Keep going on this road for 1 kilometre\. # Keep going on this road for 1\.5 kilometres\. # Siga nesta via por 2 quilômetros\. # true$')
+
+teste('VOZVEL', '8.73', 'Aviso da curva mais cedo quando o carro está rápido (50, 80, 100 ou 150 m conforme a velocidade)', 'index.html',
+      "(()=>{let s=[];navSay=t=>s.push(t);NVL='pt';let go=(kmh,dd)=>{s=[];MYP={sp:kmh/3.6};nvCall({o:500,m:'TURN_RIGHT',p:'a'},dd,null,{},0);return s.join()||'-'};return [go(30,100),go(30,58),go(45,85),go(60,105),go(70,185),go(70,165),go(70,40),nvAll('en').includes('In 150 metres,')].join(' # ')})()",
+      r'^- # Em 50 metros, vire à direita\. # Em 80 metros, vire à direita\. # Em 100 metros, vire à direita\. # - # Em 150 metros, vire à direita\. # Em 50 metros, vire à direita\. # true$')
+
+teste('ALMOCO', '8.74', 'Não entregue: fechado para almoço anota o horário do lugar; na próxima entrega lá, dentro do horário, o app oferece passar para a próxima viagem (uma vez só)', 'index.html?m=1',
+      "(async()=>{"+MK+"let z=[],w=ms=>new Promise(r=>setTimeout(r,ms)),h=(a,b)=>new Date(2026,0,5,a,b).getTime();window.luSync=()=>{};localStorage.removeItem('eALq');S.items=[mk('A',1),mk('B',1)];S.trip=[1,1];save();z.push(NER.includes('Fechado para almoço'));"+
+      "notDel(S.items[0]);[...document.querySelectorAll('#shB button')].find(b=>b.textContent=='Fechado para almoço').click();await w(200);z.push(!!document.querySelector('#almde'));document.querySelector('#almde').value='11:30';document.querySelector('#almate').value='13:30';document.querySelector('#shB button[data-sh=\"0\"]').click();await w(100);let A=S.items.find(i=>i.id=='A');z.push(almGet(A).de+'-'+almGet(A).ate,!almSave(A,'14:00','13:00'));"+
+      "delete A.ne;A.rd=1;delete A.hold;A.pri=true;window.meNext=()=>A;almChk(h(9,0));z.push(!SHC);almChk(h(12,0));z.push(!!SHC&&/11:30/.test(document.querySelector('#shT').textContent));document.querySelector('#shB button[data-sh=\"0\"]').click();await w(100);z.push(A.rd);almChk(h(12,10));z.push(!SHC,/13:30/.test(almL(A)));return z.map(x=>typeof x=='boolean'?+x:x).join(' ')})()",
+      r'^1 1 11:30-13:30 1 1 1 2 1 1$')
+
+teste('TOQUENUM', '8.74', 'Motorista toca no número de uma entrega no mapa e a navegação vai até ela', 'index.html?m=1&leaflet=real',
+      "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms)),ids=[];window.navGo=id=>ids.push(id);S.items=[mk('A',1),mk('B',1)];S.trip=[1,1];S.out=[Date.now(),0];save();setTab('map');R();await w(600);let M=[...document.querySelectorAll('#map .mk')];M.forEach(e=>e.click());await w(200);return M.length+' '+ids.sort().join()})()",
+      r'^2 A,B$')
+
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
       "MEL={id:'A',pts:[P(0,0),P(0,400),P(300,400)],km:.7,min:2,ins:[{o:400,m:'TURN_RIGHT',t:'Vire',st:'Rua B'}],from:o,ts:Date.now(),st0:'',said:{}};MYP={la:P(0,300)[0],lo:P(0,300)[1],ac:5,sp:12,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();await w(400);"
