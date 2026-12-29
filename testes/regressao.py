@@ -663,6 +663,18 @@ teste('MOTOREG', '0.59', 'Motorista tem o botão + e registra uma entrega que en
       "$('#cli').value='Cliente Teste';$('#rua').value='Rua Alfa';$('#num').value='120';$('#go').click();await w(900);let i=S.items.find(x=>x.cli=='Cliente Teste');z.push(!!i&&i.drv==0);return z.map(Number).join('')})()",
       r'^1{4}$', vw=320, vh=693)
 
+teste('ALERTAS', '0.60', 'Voz avisa lombada, radar, ocorrência à frente e limite de velocidade (só quando passa), uma vez cada', 'index.html?m=1',
+      "(async()=>{let s=[],z=[],o=[-21.20,-50.45],P=y=>[o[0]+y/110574,o[1]];window.navSay=t=>{s.push(t)};window.luSync=()=>{};window.meRoute=()=>{};"+
+      "PAT={};PAB={};let t=paTile(o);PAT[t]=[];PAB[t]=[[...P(150),'lomba'],[...P(600),'radar']];PAT[paTile(P(1400))]=[];CLA=[{geometry:{coordinates:[[o[1],P(1200)[0]]]},properties:{iconCategory:9}}];MEL={pts:[P(0),P(2000)],ins:[],said:{},lim:[[0,2000,60]]};NVL='pt';"+
+      "let go=(y,kmh)=>{NVSAYT=0;MYP={la:P(y)[0],lo:o[1],sp:kmh/3.6,ts:Date.now()};nvAlerts({o:y})};go(0,40);go(80,40);go(100,40);go(400,50);go(800,50);go(1500,50);go(1600,80);go(1650,80);"+
+      "return s.join('|')+' # '+limList([P(0),P(100),P(300)],[{sectionType:'SPEED_LIMIT',startPointIndex:1,endPointIndex:2,maxSpeedLimitInKmh:40}]).map(x=>x.map(Math.round).join()).join()+' # '+paPts({elements:[{type:'node',lat:1,lon:2,tags:{traffic_calming:'bump'}}]})[0][2]})()",
+      r'^Lombada à frente\.\|Radar à frente\.\|Obra à frente\.\|Atenção, limite de 60\. # 100,30\d,40 # lomba$')
+
+teste('VOZGPS', '0.60', 'Voz avisa GPS perdido (com o carro andando) e quando volta; botão 👎 anota a instrução errada e cabe em 320', 'index.html?m=1',
+      "(async()=>{let s=[],z=[],o=[-21.20,-50.45],P=y=>[o[0]+y/110574,o[1]];window.navSay=t=>{s.push(t)};window.luSync=()=>{};window.meRoute=()=>{};"+
+      "let n=Date.now();NVL='pt';NAVON=1;MYP={la:o[0],lo:o[1],sp:10,ts:n};gpsSay(n+3000);gpsSay(n+25000);gpsSay(n+30000);MYP.ts=n+31000;gpsSay(n+32000);z.push(s.join('|'));NVLAST='Vire à direita.';veTap();let v=Object.values(veS().d)[0];z.push(v.fala,v.la);NAVON=0;return z.join(' # ')})()",
+      r'^Sinal de GPS perdido\.\|GPS de volta\. # Vire à direita\. # -21\.2$', vw=320, vh=693)
+
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
       "MEL={id:'A',pts:[P(0,0),P(0,400),P(300,400)],km:.7,min:2,ins:[{o:400,m:'TURN_RIGHT',t:'Vire',st:'Rua B'}],from:o,ts:Date.now(),st0:'',said:{}};MYP={la:P(0,300)[0],lo:P(0,300)[1],ac:5,sp:12,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();await w(400);"
