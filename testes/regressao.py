@@ -685,11 +685,16 @@ teste('SEMTEMPO', '0.61', 'Não entregue tem o motivo "Não deu tempo" e ele fic
       "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms));S.items=[mk('A',1),mk('B',2)];S.trip=[1,1];save();notDel(S.items[0]);[...document.querySelectorAll('#shB button')].find(b=>b.textContent=='Não deu tempo').click();await w(200);return S.items.find(i=>i.id=='A').ne.r+' '+I18N.get('Não deu tempo')})()",
       r'^Não deu tempo Not enough time$')
 
-teste('SOENTREGAR', '0.63', '"PIX SÓ ENTREGAR" vira Já pago: nada a cobrar nem assinar, valor anotado, e não muda o pagamento de costume', 'index.html?m=1',
+teste('SOENTREGAR', '0.64', '"PIX SÓ ENTREGAR" é Pix já recebido: nada a cobrar nem assinar, valor anotado e somado no total de Pix', 'index.html?m=1',
       "(async()=>{"+MK+"let w=ms=>new Promise(r=>setTimeout(r,ms)),z=[];let L=aiLine({rua:'Rua Alfa',num:'10',pg:'pix',obs:'PIX SO ENTREGAR',vl:45.9});z.push(L);phFill({rua:'Rua Alfa',num:'10',obs:'SÓ ENTREGAR',pg:'pix',vl:45.9});z.push($('#pg').value,$('#vl').value);"+
       "z.push(['só entregar depois das 14h','só entregar no portão','Só Entregar Ltda'].map(x=>SOENT.test(x)?1:0).join(''));"+
-      "S.items=[mk('A',1,{pg:'pago',vl:45.9})];S.trip=[1,1];save();setTab('rotas');R();z.push(/JÁ PAGO — SÓ ENTREGAR|Já pago — só entregar/i.test(document.body.textContent)?1:0,payLine(0)==''?1:0);doDone(S.items[0],0);let i=S.items[0];z.push(i.rcv,i.vl,JSON.stringify(payTot([i])));return z.join('|')})()",
-      r'^Rua Alfa, 10 #pago 45,9\|pago\|45,9\|001\|1\|1\|1\|45\.9\|\{"din":0,"car":0,"pix":0,"nr":0,"nrn":0\}$')
+      "S.items=[mk('A',1)];setEx(S.items[0],{pg:'pixp',vl:45.9});z.push(S.items[0].pg,S.items[0].pp);S.trip=[1,1];save();setTab('rotas');R();z.push(/Pix já pago — só entregar/i.test(document.body.textContent)?1:0,payLine(0)==''?1:0);doDone(S.items[0],0);let i=S.items[0];z.push(i.rcv,i.vl,JSON.stringify(payTot([i])));return z.join('|')})()",
+      r'^Rua Alfa, 10 #pixpago 45,9\|pixp\|45,9\|001\|pix\|1\|1\|1\|1\|45\.9\|\{"din":0,"car":0,"pix":45.9,"nr":0,"nrn":0\}$')
+
+teste('JAPAGOFORMAS', '0.64', 'Cartão e dinheiro já pagos também são anotados na própria forma e somados no total dela', 'index.html?m=1',
+      "(async()=>{"+MK+"let z=['CARTAO SO ENTREGAR','DEBITO PAGO','PAGO NO CREDITO','DINHEIRO SO ENTREGAR','SO ENTREGAR'].map(o=>aiLine({rua:'Rua Alfa',num:'10',obs:o}).split(' ').pop());"+
+      "S.items=[mk('A',1),mk('B',2)];setEx(S.items[0],{pg:'carp',vl:30});setEx(S.items[1],{pg:'dinp',vl:20});S.items.forEach(i=>doDone(i,0));let t=payTot(S.items);z.push(S.items[0].pg,S.items[1].pg,t.car,t.din,t.nr);return z.join('|')})()",
+      r'^#cartaopago\|#cartaopago\|#cartaopago\|#dinpago\|#pago\|car\|din\|30\|20\|0$')
 
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
