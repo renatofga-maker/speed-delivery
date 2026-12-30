@@ -425,8 +425,8 @@ teste('IADIA', '8.12', 'IA entende o dia da pergunta (ontem, data)', 'index.html
 
 teste('FORMFS', '8.13', 'Botão + abre a Nova entrega em tela cheia e tudo cabe sem rolar até Registrar entrega (iPhone 320×693)', 'index.html',
       "(async()=>{openF();"+W(600)+"let f=document.querySelector('#fsheet .fsc'),g=document.querySelector('#go').getBoundingClientRect(),r=f.getBoundingClientRect();return [Math.round(r.top)==0&&Math.round(r.height)==innerHeight,g.bottom<=innerHeight,f.scrollHeight<=f.clientHeight+1].join(' ')})()", r'^true true true$', vw=320, vh=693)
-teste('PGSIZE', '8.13', 'Campo Pagamento (Assinar) com a mesma largura do campo de cima', 'index.html',
-      "(async()=>{openF();"+W(500)+"let a=document.querySelector('#pg').getBoundingClientRect(),b=document.querySelector('#lim').getBoundingClientRect(),c=document.querySelector('#bai').getBoundingClientRect();return [Math.abs(a.width-b.width)<2,Math.abs(a.width-c.width)<2,Math.abs(a.left-b.left)<2].join(' ')})()", r'^true true true$', vw=320, vh=693)
+teste('PGSIZE', '8.13', 'Campo Pagamento (Assinar) alinhado à esquerda com os campos de cima e mais largo que um terço', 'index.html',
+      "(async()=>{openF();"+W(500)+"let a=document.querySelector('#pg').getBoundingClientRect(),b=document.querySelector('#lim').getBoundingClientRect(),c=document.querySelector('#bai').getBoundingClientRect();return [a.width>=b.width,a.width>=c.width,Math.abs(a.left-b.left)<2].join(' ')})()", r'^true true true$', vw=320, vh=693)
 teste('AIINS', '8.13', 'Pedido escrito na caixa (limpe/deixe só rua e CEP) é reconhecido como pedido e não como endereço; CEP pede busca nos Correios', 'index.html',
       "[AIINS.test('limpe a lista e deixe só a rua e o CEP'),AIINS.test('give me only street and number'),AIINS.test('Rua Paraguai, 306'),AICEPW.test('only street and CEP'),aiAddr('Rua Teste, 306, Centro, Birigui, cliente Fulano').cid].join(' ')", r'^true true false true Birigui$')
 
@@ -728,6 +728,28 @@ teste('MARCAS70', '0.70', 'Motorista marca lombada, radar e semáforo pelo botã
 teste('VOZPT', '0.72', 'Navegação em português fala com a voz da Cori: toda frase tem gravação em voz/pt, sem dois textos no mesmo arquivo', 'index.html',
       "(async()=>{try{await caches.delete(NVCN)}catch(_){}let A=nvAll('pt'),f=[];for(const t of A){let r=await fetch('voz/pt/'+nvSlug(t)+'.mp3');if(!r.ok)f.push(t)}let u=await nvClip('pt','vire à direita'),b=await(await fetch(u)).arrayBuffer(),o=await(await fetch('voz/pt/vire-a-direita.mp3')).arrayBuffer();return[A.length>100,f.length?f.slice(0,3).join():'ok',b.byteLength==o.byteLength,new Set(A.map(nvSlug)).size==A.length].join('|')})()",
       r'^true\|ok\|true\|true$')
+
+teste('ALMPED', '0.73', 'Horário de almoço no pedido: digitado, falado, em inglês, em linha separada, da foto (IA), resposta da IA e nos dois campos; aparece no cartão', 'index.html',
+      "(async()=>{const q=s=>{let f=almFind(s);return f?f.de+'-'+f.ate:'-'};let A=[q('fecha das 12 às 13:30'),q('horário de almoço 12:00-13:30'),q('fechado para almoço das 11h30 às 13h'),q('closed for lunch from 12 to 1:30'),q('das 12 às 13h30 é horário de almoço'),q('almoço meio dia e meia até 2'),q('Rua Paraguai, 1200, entregar até 13:00')];"
+      "S.items=[];ALMNEW=null;$('#inp').value='Rua Aaa, 10, Centro, cliente Loja Um, fecha das 12 às 13:30\\nRua Bbb, 20, Centro\\nfecha das 11:30 às 13:00\\nRua Ccc, 30, Centro';for(let k=0;k<3&&$('#inp').value;k++){$('#gob').click();await new Promise(r=>setTimeout(r,250))};let B=S.items.map(i=>i.rua+':'+(i.alm?i.alm.de+'-'+i.alm.ate:'-'));"
+      "let ai=aiLine({rua:'Rua Ddd',num:'40',obs:'Almoço: 12:00-13:30'}),bk=almBack('Rua Eee 5 #alm 12:00-13:00',['Rua Eee, 5']);"
+      "$('#rua').value='Rua Fff';$('#num').value='60';$('#fde').value='12:15';$('#fate').value='13:45';$('#go').click();let f=S.items[S.items.length-1];"
+      "let n={rua:'Rua Fff',num:'60',cli:''};return[A.join(),B.join(),ai,bk[0],(f.alm||{}).de+'-'+(f.alm||{}).ate,!!almGet(n),almL(f).includes('12:15'),$('#fde').value==''].join('|')})()",
+      r'^12:00-13:30,12:00-13:30,11:30-13:00,12:00-13:30,12:00-13:30,12:30-14:00,-\|Rua Aaa:12:00-13:30,Rua Bbb:11:30-13:00,Rua Ccc:-\|Rua Ddd, 40 #alm 12:00-13:30\|Rua Eee, 5 #alm 12:00-13:00\|12:15-13:45\|true\|true\|true$')
+teste('MOTIDI', '0.73', 'App do motorista tem a escolha de idioma (Português/English); a loja não mostra o segundo botão', 'index.html?m=1',
+      "(()=>{let e=$('#lsd');return[getComputedStyle(e).display!='none',e.querySelectorAll('[data-lang]').length,e.querySelector('[data-lang=pt]').getAttribute('aria-pressed')].join('|')})()",
+      r'^true\|2\|true$', vw=320, vh=693)
+
+teste('LINKS', '0.73', 'Links do app: o app principal (sem ?m) e o de cada motorista, para instalar em outro celular', 'index.html',
+      "(async()=>{let got=[];navigator.share=o=>{got.push(o.url);if(!/Safari[\s\S]*Chrome/.test(o.text))got.push('semtexto');return Promise.resolve()};setTab('more');R();await new Promise(r=>setTimeout(r,300));let b=[...document.querySelectorAll('#lks [data-shr]')];b[0].click();b[1].click();let pt=instTx(1).includes('Como instalar');LANG='en';let en=instTx(0).includes('How to install');LANG='pt';return[b.length>=2,got[0]==location.origin+location.pathname,got[1].endsWith('?m=1'),pt&&en].join('|')})()",
+      r'^true\|true\|true\|true$', vw=320, vh=693)
+teste('TELA73', '0.73', 'Registrar (uma e várias) cabe numa tela sem rolar, já contando o entalhe do iPhone (320x613), na loja e no motorista', 'index.html?m=1',
+      "(async()=>{const W=()=>new Promise(r=>setTimeout(r,350));$('#fsheet').classList.add('on');let o=[],m=()=>{let c=$('#fsheet .fsc');o.push(c.scrollHeight-c.clientHeight)};document.querySelector('[data-fm=\"1\"]').click();await W();m();$('#pg').value='din';pgUI();await W();m();document.querySelector('[data-fm=\"2\"]').click();await W();$('#inp').value=Array(8).fill('Rua Exemplo, 100, Centro').join('\\n');$('#inp').dispatchEvent(new Event('input'));await W();m();return o.join()})()",
+      r'^0,0,0$', vw=320, vh=613)
+
+teste('ICONES', '0.73', 'Avisos da rua por ícones grandes (7), cabendo na tela; outras perguntas continuam em lista', 'index.html?m=1',
+      "(async()=>{const W=()=>new Promise(r=>setTimeout(r,600));MYP={la:ORG()[0],lo:ORG()[1],ac:5,ts:Date.now()};avTap();await W();let B=[...document.querySelectorAll('#shB [data-sh]')],c=document.querySelector('#sheet .card').getBoundingClientRect(),a=[B.length,B.filter(b=>b.querySelector('.avi')).length,B[0].getBoundingClientRect().height>=80,c.bottom<=694];$('#sheet').classList.remove('on');SHC=null;sheet('x',[{l:'a',v:1}],()=>{});a.push($('#shB').className=='');return a.join('|')})()",
+      r'^7\|7\|true\|true\|true$', vw=320, vh=693)
 
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
