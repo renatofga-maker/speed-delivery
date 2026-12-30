@@ -696,6 +696,11 @@ teste('JAPAGOFORMAS', '0.64', 'Cartão e dinheiro já pagos também são anotado
       "S.items=[mk('A',1),mk('B',2)];setEx(S.items[0],{pg:'carp',vl:30});setEx(S.items[1],{pg:'dinp',vl:20});S.items.forEach(i=>doDone(i,0));let t=payTot(S.items);z.push(S.items[0].pg,S.items[1].pg,t.car,t.din,t.nr);return z.join('|')})()",
       r'^#cartaopago\|#cartaopago\|#cartaopago\|#dinpago\|#pago\|car\|din\|30\|20\|0$')
 
+teste('NOTATIPO', '0.65', 'Requisição = assinar (paga depois); Orçamento = cobrar na entrega em cartão ou dinheiro, e ao entregar pergunta como pagou', 'index.html?m=1',
+      "(async()=>{"+MK+"let f=(obs,pg)=>(aiLine({rua:'Rua Alfa',num:'10',obs,pg,vl:150}).match(/#[^ ]+/)||['-'])[0],z=[f('Requisição de Materiais'),f('Orcamento de Materiais; Não precisa troco','din'),f('Orçamento de Materiais; pagar no cartão'),f('Orçamento de Materiais; troco para 200'),f('Orçamento de Materiais; PIX SÓ ENTREGAR')];"
+      "S.items=[mk('A',1,{pg:'cob',vl:150})];let it=S.items[0];z.push(payBox(it).includes('cartão ou dinheiro'),payLine(it.drv??0)!=null);doDone(it,0);z.push(payTot(S.items).nr);doDone(it,0);it.pg='car';it.cob=1;doDone(it,1);z.push(payTot(S.items).car);doDone(it,0);z.push(it.pg,'cob' in it);return z.join('|')})()",
+      r'^#assinar\|#cobrar\|#cartão\|#dinheiro\|#pixpago\|true\|true\|150\|150\|cob\|false$')
+
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
       "MEL={id:'A',pts:[P(0,0),P(0,400),P(300,400)],km:.7,min:2,ins:[{o:400,m:'TURN_RIGHT',t:'Vire',st:'Rua B'}],from:o,ts:Date.now(),st0:'',said:{}};MYP={la:P(0,300)[0],lo:P(0,300)[1],ac:5,sp:12,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();await w(400);"
