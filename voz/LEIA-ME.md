@@ -6,3 +6,4 @@
   (Chatterbox, licença MIT).
 - `pt/`: timbre da Cori falando português do Brasil (Chatterbox multilíngue, MIT).
 - `fonte/`: os programas que gravam (a lista de frases é `nvAll('en')` / `nvAll('pt')` do app).
+- Volume: depois de gravar, `python voz/fonte/volume.py en` (v0.75, uma vez só) deixa alto para o carro. Aumente `CORIV` no index.html para os celulares baixarem de novo.
