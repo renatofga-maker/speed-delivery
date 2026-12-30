@@ -752,7 +752,7 @@ teste('ICONES', '0.73', 'Avisos da rua por ícones grandes (7), cabendo na tela;
       r'^7\|7\|true\|true\|true\|true$', vw=320, vh=693)
 
 teste('PAREPLACA', '0.76', 'Botão de PARE no mapa é a placa com a palavra escrita no meio (PARE; STOP em inglês)', 'index.html?m=1',
-      "(()=>{let d=document.createElement('div');d.innerHTML=pareSv('PARE');document.body.appendChild(d);let t=d.querySelector('text'),w=t.getBBox().width;return[t.textContent,w>20&&w<=34,/pareSv\\(en\\?/.test(paBtn.toString())].join('|')})()",
+      "(()=>{let d=document.createElement('div');d.innerHTML=pareSv('PARE');document.body.appendChild(d);let t=d.querySelector('text'),w=t.getBBox().width;return[t.textContent,w>26&&w<=40,/pareSv\\(en\\?/.test(paBtn.toString())].join('|')})()",
       r'^PARE\|true\|true$', vw=320, vh=693)
 
 teste('FECHAMOT', '0.77', 'Nova entrega cabe mesmo depois da foto e fecha sozinha ao registrar (uma e várias) — motorista', 'index.html?m=1',
@@ -761,6 +761,10 @@ teste('FECHAMOT', '0.77', 'Nova entrega cabe mesmo depois da foto e fecha sozinh
 teste('FECHALOJA', '0.77', 'Nova entrega cabe mesmo depois da foto e fecha sozinha ao registrar (uma e várias) — loja', 'index.html',
       "(async()=>{const W=()=>new Promise(r=>setTimeout(r,450));$('#lg').style.display='none';CLS.d={};Object.assign(CL,{'a':{n:'Cliente Um Muito Comprido Materiais Ltda',rua:'Rua A',num:'1',k:9,ts:Date.now()},'b':{n:'Dois',rua:'Rua B',num:'2',k:8,ts:Date.now()}});openF();await W();let c=$('#fsheet .fsc'),over=()=>c.scrollHeight-c.clientHeight,a=[over()];$('#ph1st').textContent='✓ Foto lida. Confira e registre.';$('#cli').value='Missao Salesiana de Exemplo';$('#rua').value='Rua Major Exemplo';$('#num').value='870';$('#bai').value='Vila Exemplo';await W();a.push(over(),getComputedStyle($('#cltop')).display=='none',$('#go').getBoundingClientRect().bottom<=613);$('#go').click();await W();a.push(!$('#fsheet').classList.contains('on'),S.items.length==1);openF();await W();document.querySelector('[data-fm=\"2\"]').click();await W();$('#inp').value='Rua Modelo, 100, Centro\\nRua Modelo, 200, Centro';for(let k=0;k<3&&$('#inp').value;k++){$('#gob').click();await W()}a.push(!$('#fsheet').classList.contains('on'),S.items.length==3);return a.join('|')})()",
       r'^0\|0\|true\|true\|true\|true\|true\|true$', vw=320, vh=613)
+
+teste('IEDHORA', '0.78', 'Motorista corrigindo a entrega tem os horários (até, almoço, reabre); mudar só o horário não mexe no ponto do mapa', 'index.html?m=1',
+      "(async()=>{const W=()=>new Promise(r=>setTimeout(r,600));$('#lg').style.display='none';let o=ORG();S.items=[{id:'A',rua:'Rua Modelo',num:'10',bai:'Centro',cid:'',cli:'Loja A',raw:'Rua Modelo, 10',key:'x',c:[o[0]+.004,o[1]],appr:0,vf:1,drv:0,rd:1,type:'c',done:0}];S.trip=[1,1];save();R();iedOpen(S.items[0]);await W();$('#lg').style.display='none';for(let[k,v]of[['lim','17:00'],['de','12:00'],['ate','13:30']]){let x=$('#ied_'+k);x.value=v;x.oninput()}let b=$('#iedp [data-a=iedok]').getBoundingClientRect().bottom;iedSave();await W();let i=S.items[0];return[b<=613,i.lim,(i.alm||{}).de+'-'+(i.alm||{}).ate,!!i.c&&i.c[1]==o[1],!$('#iedp')].join('|')})()",
+      r'^true\|1020\|12:00-13:30\|true\|true$', vw=320, vh=613)
 
 teste('VAN3D', '8.39', 'Speed Van em 3D na navegação: de costas na reta; na curva a van vira primeiro (aparece de lado) e o mapa gira depois; olhando o mapa livre fica no lugar dela na rua; sem seta; some ao sair', 'index.html?m=1&leaflet=real',
       "(async()=>{"+MK+"document.head.insertAdjacentHTML('beforeend','<style>#lg{display:none!important}</style>');let q1=x=>document.querySelector(x),w=ms=>new Promise(r=>setTimeout(r,ms)),K=Math.cos(o[0]*RD),P=(x,y)=>[o[0]+y/110574,o[1]+x/(111320*K)],z=[],go=(x,y,h)=>{let p=P(x,y);meSet({coords:{latitude:p[0],longitude:p[1],heading:h,speed:12,accuracy:5}})};window.meRoute=()=>{};S.items=[mk('A',1,{c:P(300,400)})];S.trip=[1,1];S.out=[Date.now(),false];save();setTab('map');NTILT=true;"
