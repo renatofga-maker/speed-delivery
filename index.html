@@ -1140,7 +1140,7 @@ html[lang=en] #tstc.danger>b::before{content:"Careful zone · "}.leaflet-control
 .ajt{margin:14px 0 6px;font-size:14px;font-weight:800;color:#dfe5ff}.ajt small{display:block;font-weight:500;font-size:12.5px;color:#aab2d5}#ajb .sbtn{grid-template-columns:1fr 1fr!important}#ajb .sbtn button{min-width:0;padding:0 4px;gap:6px;font-size:13px;white-space:nowrap}#ajb #lo{width:100%;margin-top:14px}#ajb #phs{gap:8px}
 /* v8.39: Speed Van em 3D no lugar da seta, na navegação */
 .vmk{position:relative;width:50px;height:50px}.vmk[data-ago]::after{content:attr(data-ago);position:absolute;left:50%;top:50px;transform:translateX(-50%);white-space:nowrap;padding:2px 7px;border-radius:999px;background:rgba(4,7,20,.88);color:#fff;font:800 11px/1.3 system-ui}.nh.posr{margin:6px 0 10px;flex-wrap:nowrap}.vmk canvas{position:relative;display:block;width:50px;height:50px}.vmk::before{content:"";position:absolute;left:6px;top:11px;width:38px;height:38px;box-sizing:border-box;border-radius:50%;border:3px solid var(--vc);background:color-mix(in srgb,var(--vc) 28%,transparent)}
-#mapclip.nav .meDot{visibility:hidden!important}#van3{position:absolute;left:0;top:0;width:66px;height:66px;z-index:1000;pointer-events:none;transform-origin:50% 60%}
+#mapclip.nav .meDot{visibility:hidden!important}#van3{position:absolute;left:0;top:0;width:60px;height:60px;z-index:1000;pointer-events:none;transform-origin:50% 60%}
 /* =================== v8.35 · painel completo do dia =================== */
 details.blk{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .blk>summary{background:linear-gradient(120deg,#17255e,#101836)!important;border:1px solid rgba(93,162,245,.45)!important;border-radius:18px;font-size:16px;font-weight:750}
@@ -1183,7 +1183,7 @@ details.blk{background:none!important;border:0!important;box-shadow:none!importa
 @media (orientation:landscape) and (max-height:500px){
 body.mfs{--nvw:156px;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--le:max(8px,calc(var(--sl) - 12px));--ri:max(8px,calc(var(--sr) - 12px))}
 body.mfs.ilha-e{--sr:0px}body.mfs.ilha-d{--sl:0px}
-body.mfs #mapclip.nav #navb{left:var(--le);right:auto;top:8px;bottom:auto;width:var(--nvw);max-height:calc(100% - 16px);box-sizing:border-box;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:5px;padding:8px;border-radius:16px;border-width:1px;overflow-y:auto;z-index:1003}
+body.mfs #mapclip.nav #navb{left:var(--le);right:auto;top:8px;bottom:auto;width:var(--nvw);max-height:calc(100% - 64px);box-sizing:border-box;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:5px;padding:8px;border-radius:16px;border-width:1px;overflow-y:auto;z-index:1003}
 body.mfs #mapclip.nav #navb .nvi{align-self:flex-start;width:34px;height:34px;font-size:22px;border-radius:10px}
 body.mfs #mapclip.nav #navb .nvt{flex:none}
 body.mfs #mapclip.nav #navb .nvt b{font-size:19px;line-height:1.15}
@@ -1204,16 +1204,17 @@ body.mfs #mebar.nav small{font-size:12.5px}
 body.mfs #mebar.nav b{font-size:14.5px;line-height:1.2;margin-top:2px}body.mfs #mebar.nav .mcli{font-size:13.5px;line-height:1.2;margin-top:2px}
 body.mfs #mebar.nav button{flex:none;max-width:none;width:100%;min-height:40px}
 body.mfs #v-map #mapclip.nav .trb,body.mfs #v-map #mapclip.nav .ovb{top:auto!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;width:40px;height:40px;min-height:40px}
-body.mfs #v-map #mapclip.nav .trb{left:calc(50% - 126px)!important}
-body.mfs #v-map #mapclip.nav .ovb{left:calc(50% - 83px)!important}
-body.mfs #v-map #mapclip.nav .nsty{top:auto!important;right:auto;left:calc(50% - 40px);bottom:calc(env(safe-area-inset-bottom,0px) + 6px);flex-direction:row;gap:3px!important}
+body.mfs #v-map #mapclip.nav .trb{left:var(--le)!important}
+body.mfs #v-map #mapclip.nav .ovb{left:calc(var(--le) + 43px)!important}
+body.mfs #v-map #mapclip.nav .nsty{top:auto!important;left:calc(var(--le) + 86px);right:calc(var(--ri) + 138px);bottom:calc(env(safe-area-inset-bottom,0px) + 6px);flex-direction:row;gap:3px!important;pointer-events:none}
+body.mfs #mapclip.nav .nsty button{pointer-events:auto}body.mfs #mapclip.nav .nsty button[data-ns="t"]{margin-left:auto}
 body.mfs #mapclip.nav .nsty button{width:40px;height:40px;min-height:40px}
-body.mfs #mapclip.nav #nvcur{bottom:calc(env(safe-area-inset-bottom,0px) + 52px)!important;max-width:280px;font-size:14px;padding:6px 12px}
+body.mfs #mapclip.nav #nvcur{top:8px!important;bottom:auto!important;max-width:calc(100% - 2 * (var(--nvw) + 24px + max(var(--le),var(--ri))));font-size:14px;padding:6px 12px}
 body.mfs #mapclip.nav #nvsp{left:var(--le);top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;width:50px;height:50px}
 body.mfs #mapclip.nav #nvsp b{font-size:20px}
 body.mfs #mapclip.nav.arrop #nvsp{display:none}
 body.mfs #mapclip.nav #avb{left:auto;right:var(--ri);top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}
-body.mfs #mapclip.nav #mmiss{top:8px;max-width:150px;font-size:11px;padding:6px 8px}
+body.mfs #mapclip.nav #mmiss{top:52px;max-width:150px;font-size:11px;padding:6px 8px}
 body.mfs:has(#mebar.nav) #mrc{left:50%!important;bottom:calc(env(safe-area-inset-bottom,0px) + 52px)!important;height:40px;font-size:14px}
 }
 </style><style>.trcb p{margin:8px 0;font-size:14px;line-height:1.35}.trca{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;margin:8px 0;padding:6px 10px;border-radius:14px;background:#1d64f2;color:#fff!important;font-weight:800;font-size:15px;text-decoration:none}.trca.off{background:#334;opacity:.75;pointer-events:none}#trcs.ok{color:#4ade80;font-weight:800}.outgb.trcb{max-height:92vh;overflow:auto}</style>
@@ -1315,7 +1316,7 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
 let DB_URL="https://roteador-entregas-imperius-default-rtdb.firebaseio.com";DB_URL=DB_URL.trim().replace(/\/+$/,"");
 const TOMTOM_KEY="FzseR18MGIONvf4gvAp0BN1Wlh1TPDDT"; // opcional: chave gratuita do TomTom melhora muito a busca de endereços
 const FB_KEY="AIzaSyAuGoIbJRJYMDq3KN93dKUbVQjWvGM8aZE",FB_EMAIL="entregas@imperios.app"; // FB_KEY = chave Web do Firebase (ativa o PIN)
-const VER="0.61";try{window.Sentry&&Sentry.setTag&&Sentry.setTag("versao",VER)}catch(_){};
+const VER="0.62";try{window.Sentry&&Sentry.setTag&&Sentry.setTag("versao",VER)}catch(_){};
 const DG={err:(()=>{try{return JSON.parse(localStorage.eDiag||"[]")}catch(e){return[]}})(),gq:0,gf:0,rq:0,rf:0,oq:0,of:0,push:0,pull:0,pf:0,gps:"desligado",gpsTs:0,gpsAcc:0,gpsErr:""};
 function dErr(w,e){try{if(window.Sentry&&Sentry.captureException&&!/rede|network|fetch|offline|sync|erro no app/i.test(String(w))){let x=e instanceof Error?e:new Error(String(w)+": "+(e&&(e.message||e.status)||e));Sentry.captureException(x,{tags:{onde:String(w).slice(0,40)}})}}catch(_){}let m=e==null?"?":typeof e=="object"?(e.message||e.status||JSON.stringify(e)):String(e);DG.err.push({t:Date.now(),w,m:String(m).slice(0,200)});DG.err=DG.err.slice(-30);try{localStorage.eDiag=JSON.stringify(DG.err)}catch(_){}}
 addEventListener("error",e=>dErr("erro no app",(e.message||"")+(e.lineno?" (linha "+e.lineno+")":"")));addEventListener("unhandledrejection",e=>dErr("erro no app",e.reason));
@@ -3226,7 +3227,7 @@ function nvEnd(){if(NVZ){NVZ=0;try{map._moveEnd(true)}catch(e){dErr("zoom",e)}}}
 const nvLand=()=>matchMedia("(orientation:landscape) and (max-height:500px)").matches&&document.body.classList.contains("mfs");
 /* v8.71: de que lado está a ilha do iPhone deitado (90 = esquerda); sem essa informação, deixa margem dos dois lados */
 function nvIlha(){let a=window.orientation,c=document.body.classList;c.toggle("ilha-e",a===90);c.toggle("ilha-d",a===-90)}nvIlha();addEventListener("orientationchange",()=>{nvIlha();setTimeout(nvIlha,400)});
-function navCY(h,t0){if(NAVON&&nvLand())return Math.round(h*.5);let cy=Math.round(h*(NAVON?.72:.76)),mb=$("#mebar");if(mb&&mb.offsetHeight){let bt=mb.getBoundingClientRect().top-t0;if(bt>200)cy=Math.min(cy,Math.round(bt-(NAVON?92:56/* v8.43: van mais embaixo, logo acima do nome da rua: sobra mais rua à frente */)))}return cy}
+function navCY(h,t0){if(NAVON&&nvLand())return Math.round(h*.68);let cy=Math.round(h*(NAVON?.72:.76)),mb=$("#mebar");if(mb&&mb.offsetHeight){let bt=mb.getBoundingClientRect().top-t0;if(bt>200)cy=Math.min(cy,Math.round(bt-(NAVON?92:56/* v8.43: van mais embaixo, logo acima do nome da rua: sobra mais rua à frente */)))}return cy}
 /* v8.68: o painel de baixo cresce depois que a navegação abre (hora de chegada, nome do cliente) e empurrava o nome da rua para cima da van: quando ele muda de altura, a van muda junto */
 var NVFT=0;function navFit(){if(NVFT||!NAVON)return;NVFT=setTimeout(()=>{/* não usa quadro de animação: o iPhone às vezes perde um */NVFT=0;if(!NAVON||NVU||NVW||NVG||!map)return;let c=$("#mapclip"),fs=document.body.classList.contains("mfs"),vv=window.visualViewport;if(!c)return;let h=fs?Math.round(vv&&vv.height||innerHeight):c.clientHeight;if(!h||Math.abs(navCY(h,fs?0:c.getBoundingClientRect().top)-NAVCY)<2)return;
  try{if(navGeo()){map.invalidateSize({pan:false});if(NVC&&map._move)nvGo(NVC,map.getZoom(),NAVA,NVTL);nvVan()}}catch(e){dErr("altura da van",e)}},0)}
@@ -3316,7 +3317,7 @@ function vanDraw(cv,yaw,el){
  let a=pr([33,0,64]),u=K*1.05;g.fillStyle="#8ff0bd";g.beginPath();g.arc(a[0],a[1],u*2.7,0,7);g.fill();for(const[R,c]of[[8.5,"#4fe0c0"],[14.5,"#2fd4ee"]]){g.strokeStyle="rgba(6,14,44,.35)";g.lineWidth=u*4.6;g.beginPath();g.arc(a[0],a[1]+u*1.5,u*R,-2.36,-.78);g.stroke();g.strokeStyle=c;g.lineWidth=u*3.2;g.stroke()}
 }
 /* põe a van na tela: seguindo, fica parada embaixo e o mapa anda; olhando o mapa livre, fica no lugar dela na rua */
-/* v8.51: a van da navegação ficou 1,5 mm menor (era 76) */const VANZ=66;
+/* v8.51: a van da navegação ficou 1,5 mm menor (era 76) */const VANZ=60;
 function nvVan(){let q=NVS,c=$("#mapclip"),n=$("#van3");if(!NAVON||!q||!c){if(n)n.remove();return}
  if(!n){n=document.createElement("canvas");n.id="van3";n.setAttribute("aria-hidden","true");n.width=n.height=Math.round(VANZ*Math.min(3,Math.max(2,window.devicePixelRatio||1)));c.appendChild(n)}
  let yaw=q.h==null?0:nvDf(q.h+NAVA,0),el=Math.min(62,90-NVTL),x=NAVCX,y=NAVCY,k=1;
@@ -3417,7 +3418,7 @@ function paTap(){if(!MYP)return;let me=[MYP.la,MYP.lo],M=MEL&&MEL.pts&&MEL.ins?M
  if(on.length){on.forEach(e=>put(e[0],{...e[1],del:1,ts:Date.now()}));toast(en?"🛑 Stop warning removed from "+nm+".":"🛑 Aviso de PARE retirado de "+nm+".",()=>on.forEach(e=>put(e[0],{...e[1],ts:Date.now()})));return}
  let k="p"+Math.round(me[0]*1e4)+"x"+Math.round(me[1]*1e4),v={la:+me[0].toFixed(5),lo:+me[1].toFixed(5),st,ts:Date.now()};put(k,v);if(M)M.said["pam"+k]=1;toast(en?"🛑 Saved: stop at every corner on "+nm+".":"🛑 Salvo: PARE em cada esquina em "+nm+".",()=>put(k,{...v,del:1,ts:Date.now()}))}
 function paBtn(){let c=$("#mapclip"),b=$("#pab");if(!c||!NAVON||DMd==null){if(b)b.remove();return}if(!b){b=document.createElement("button");b.id="pab";b.type="button";b.className="pab";let en=LANG=="en";b.setAttribute("aria-label",en?"Stop at every corner on this street":"PARE em cada esquina nesta rua");b.innerHTML="🛑<small>"+(en?"STOP":"PARE")+"</small>";b.onclick=e=>{e.stopPropagation();paTap()};c.appendChild(b)}
- let st=b.style,nb=$("#navb"),ld=nvLand();st.width=st.height=st.minHeight=ld?"40px":"";if(ld){st.top="auto";st.left="calc(50% + 133px)";st.bottom="calc(env(safe-area-inset-bottom,0px) + 6px)"}else{st.bottom="auto";st.left="10px";/* logo abaixo do lugar do botão de avisos (#avb) */let t=c.getBoundingClientRect().top,y=(nb?nb.getBoundingClientRect().bottom-t+8:118)+54;st.top=Math.round(y)+"px"}}
+ let st=b.style,nb=$("#navb"),ld=nvLand();st.width=st.height=st.minHeight=ld?"40px":"";if(ld){st.top="auto";st.left="auto";st.right="calc(var(--ri) + 95px)";st.bottom="calc(env(safe-area-inset-bottom,0px) + 6px)"}else{st.bottom="auto";st.right="";st.left="10px";/* logo abaixo do lugar do botão de avisos (#avb) */let t=c.getBoundingClientRect().top,y=(nb?nb.getBoundingClientRect().bottom-t+8:118)+54;st.top=Math.round(y)+"px"}}
 /* v0.60: AVISOS FALADOS PARA DIRIGIR SEM OLHAR — recalculando, GPS perdido, lombada e radar (OpenStreetMap), limite de velocidade (TomTom, só se passar), acidente/obra/trânsito à frente. Frases curtas, uma de cada vez, sem cortar o aviso de curva. */
 var PAB={},NVLAST="",GPLOST=0,VES=null;const veS=()=>VES||(VES=mkStore("/estado/vozerr","eVE","eVEq"));
 const ALT={rec:["Recalculando.","Recalculating."],gps:["Sinal de GPS perdido.","GPS signal lost."],gpsok:["GPS de volta.","GPS is back."],lomba:["Lombada à frente.","Speed bump ahead."],radar:["Radar à frente.","Speed camera ahead."],1:["Acidente à frente.","Accident ahead."],3:["Perigo à frente.","Hazard ahead."],6:["Trânsito parado à frente.","Stopped traffic ahead."],7:["Faixa fechada à frente.","Lane closed ahead."],8:["Rua fechada à frente.","Road closed ahead."],9:["Obra à frente.","Road works ahead."],11:["Alagamento à frente.","Flooding ahead."],14:["Carro quebrado à frente.","Broken down vehicle ahead."]};
@@ -3441,7 +3442,7 @@ setInterval(()=>{try{gpsSay()}catch(e){dErr("aviso de GPS",e)}},3e3);
 /* botão 👎: "essa instrução estava errada" — guarda lugar, hora e a última frase, sem precisar digitar */
 function veTap(){if(!MYP)return;let v={t:Date.now(),la:+MYP.la.toFixed(5),lo:+MYP.lo.toFixed(5),sp:Math.round((MYP.sp||0)*3.6),drv:DMd,fala:NVLAST,ver:VER},en=LANG=="en";veS().put("v"+v.t+"d"+DMd,v);luSync();try{window.Sentry&&Sentry.captureMessage&&Sentry.captureMessage("Instrução errada: "+(NVLAST||"sem fala")+" @ "+v.la+","+v.lo+" · "+v.sp+" km/h · v"+VER,"info")}catch(_){}toast(en?"👎 Noted. Keep your eyes on the road.":"👎 Anotado. Olhos na rua.")}
 function veBtn(){let c=$("#mapclip"),b=$("#vzb"),p=$("#pab");if(!c||!p){if(b)b.remove();return}if(!b){b=document.createElement("button");b.id="vzb";b.type="button";b.className="pab";let en=LANG=="en";b.setAttribute("aria-label",en?"That instruction was wrong":"Essa instrução estava errada");b.innerHTML="👎<small>"+(en?"WRONG":"ERRO")+"</small>";b.onclick=e=>{e.stopPropagation();veTap()};c.appendChild(b)}
- let st=b.style,s=p.style,ld=nvLand();st.width=s.width;st.height=s.height;st.minHeight=s.minHeight;st.bottom=s.bottom;if(ld){st.top="auto";st.left="calc(50% + 176px)"}else{st.left=s.left;st.top=(parseInt(s.top)||0)+54+"px"}}
+ let st=b.style,s=p.style,ld=nvLand();st.width=s.width;st.height=s.height;st.minHeight=s.minHeight;st.bottom=s.bottom;if(ld){st.top="auto";st.left="auto";st.right="calc(var(--ri) + 52px)"}else{st.right="";st.left=s.left;st.top=(parseInt(s.top)||0)+54+"px"}}
 /* v7.97: VOZ NO IPHONE — o iPhone cala a voz do site quando a chave lateral está no silencioso e às vezes engole a fala logo depois de "cancelar". Ao tocar em Navegar / 🔊 / PT-EN o app liga um som mudo em repetição (a voz passa a tocar como mídia, como no Waze) e escolhe uma voz do idioma certo. */
 /* v8.21: a voz toca pelo Web Audio. Com <audio> o iPhone achava que era música e mostrava um player "Motorista 1" na tela bloqueada. audioSession "playback" mantém a voz mesmo com a chave no silencioso; ao parar de navegar, tudo é desligado. iPhone antigo (sem audioSession) segue no jeito antigo. */
 var NVWA=!!(window.AudioContext||window.webkitAudioContext)&&(!!navigator.audioSession||!/iP(hone|ad|od)/.test(navigator.userAgent)),NVSRC=null,NVBUF={};
@@ -3492,11 +3493,14 @@ function arrCard(x){let en=x.cli?`<small>${esc(x.cli)}</small>`:"",lg=lugTxt(x);
  (ARRM?"":`<div class="arrd">${nxOn(x)?nxT():""}${x.pri?urB(x,"","urgb"):""}${x.bai||cidN(x)?`<div class="arrb">${esc([x.bai,cidN(x)].filter(Boolean).join(" · "))}</div>`:""}${lg?`<div class="lug lugb">${esc(lg)}</div>`:""}${x.lim!=null?`<div class="lim${LATE.has(x.id)?" late":""}">⏰ entregar até ${hm2(x.lim)}</div>`:""}${almL(x)}${mvrL(x)}${x.ne?`<div class="nel">✗ Tentativa anterior: ${esc(x.ne.r.toLowerCase())} às ${hm(x.ne.ts)}</div>`:""}${payBig(x)}</div>`)+
  `<button class="nvok" data-a="done" data-id="${x.id}" type="button">✓ Entregue</button><button class="nvno" data-a="ne" data-id="${x.id}" type="button">✗ Não entregue</button>`+(ARRM?"":`<button class="nvhe" data-a="here" data-id="${x.id}" type="button">📍 Estou aqui · salvar o local</button>`)}
 /* v8.20: botões do lado direito sempre entre a faixa de cima e o painel de baixo, sem cobrir nada (o ⓘ some durante a navegação; com o cartão aberto, somem todos) */
+/* v0.62: celular deitado — a velocidade fica logo abaixo da caixa da curva (os botões ocupam os cantos de baixo); caixa muito alta: a velocidade vai ao lado dela */
+function spPos(){let s=$("#nvsp"),b=$("#navb"),c=$("#mapclip");if(!s||!c)return;if(!b||!nvLand()){s.style.removeProperty("top");s.style.removeProperty("left");return}let r=c.getBoundingClientRect(),q=b.getBoundingClientRect(),y=q.bottom-r.top+8,fim=r.height-106;s.style.setProperty("top",Math.round(Math.min(y,fim))+"px","important");if(y>fim)s.style.setProperty("left",Math.round(q.right-r.left+8)+"px","important");else s.style.removeProperty("left")}
+setInterval(()=>{try{if(NAVON)spPos()}catch(e){dErr("lugar da velocidade",e)}},500);
 function navSide(){let c=$("#mapclip");if(!c)return;let n=$("#nsty"),B=[$("#trb"),$("#ovb")].filter(Boolean),b=$("#navb"),mb=$("#mebar"),av=$("#avb");if(av)av.style.removeProperty("top");if(NAVON&&nvLand()){B.concat(n||[]).forEach(e=>e.style.removeProperty("top"));if(n)n.style.gap="";c.classList.remove("fewb");c.classList.toggle("arrop",!!b&&b.classList.contains("arr"));return}
  if(!NAVON||!b||!mb||!document.body.classList.contains("mfs")){B.concat(n||[]).forEach(e=>e.style.removeProperty("top"));if(n)n.style.gap="";c.classList.remove("arrop","fewb");return}
  c.classList.toggle("arrop",b.classList.contains("arr")&&!b.classList.contains("min"));let t=c.getBoundingClientRect().top,y0=b.getBoundingClientRect().bottom-t+8,y1=mb.getBoundingClientRect().top-t-8,k=B.length+(n?n.children.length:0);if(av)av.style.setProperty("top",Math.round(y0)+"px","important");let few=(y1-y0+4)/k<50;c.classList.toggle("fewb",few);if(few)k--;
  let h=Math.max(48,Math.min(54,(y1-y0+4)/k));B.forEach((e,i)=>e.style.setProperty("top",Math.round(y0+i*h)+"px","important"));if(n){n.style.setProperty("top",Math.round(y0+B.length*h)+"px","important");n.style.gap=(h-46)+"px"}}
-function navUpd(){try{navUpd0()}finally{try{navSide();paBtn();veBtn()}catch(e){dErr("botões do mapa",e)}}}
+function navUpd(){try{navUpd0()}finally{try{navSide();paBtn();veBtn();spPos()}catch(e){dErr("botões do mapa",e)}}}
 function navUpd0(){let c=$("#mapclip"),b=$("#navb");if(!NAVON||!c){if(b)b.remove();return}if(!b){b=document.createElement("div");b.id="navb";c.appendChild(b)}let x=meNext();b.className="";
  if(!x){b.innerHTML=`<div class="nvi">✓</div><div class="nvt"><b>Sem próxima parada</b><small>Tudo entregue nesta viagem</small></div>`;return}
  let me=[MYP.la,MYP.lo],vb=`<button class="nvv" data-a="navvoz" type="button" aria-label="Voz">${nvIco()}</button>`;

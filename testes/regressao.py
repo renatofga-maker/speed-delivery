@@ -352,12 +352,12 @@ teste('BAKOK', '8.03', 'Importar backup: recusa arquivo que não é backup do ap
       "[okBak({}),okBak([]),okBak({gc:{},cli:{}}),okBak({items:[],day:'x'}),okBak(JSON.parse(JSON.stringify(S)))].join(',')", r'^false,false,false,false,true$')
 
 # ---------- v8.70 ----------
-teste('DEITADO', '8.70', 'Celular deitado navegando: instrução numa caixa à esquerda, endereço numa caixa à direita, botões em linha embaixo sem se sobrepor nem entrar nas caixas; van livre no meio', 'index.html?m=1',
+teste('DEITADO', '0.62', 'Celular deitado navegando: caixas em cima nos dois lados, velocidade abaixo da curva, nome da rua em cima, botões nos dois cantos de baixo e van mais embaixo e menor', 'index.html?m=1',
       "(async()=>{"+MK+"S.items=[mk('A',1,{rua:'Rua Doutor Joaquim Exemplo Comprido de Toledo',num:'1372',cli:'Livraria e Papelaria Comercial Exemplo'})];S.trip=[1,1];S.out=[true,false];save();setTab('map');let a=st(0).rt[0];MYP={la:a.c[0]-.01,lo:a.c[1],ac:5,sp:0,hd:0,ts:Date.now()};MEF=1;fsSet(1);navOn();drawMe();"+W(1200)+"drawMe();"+W(300)+
       "let R=e=>e.getBoundingClientRect(),nb=R(document.querySelector('#navb')),mb=R(document.querySelector('#mebar')),B=[...document.querySelectorAll('#trb,#ovb,#nsty button')].filter(e=>e.offsetWidth).map(R);"
       "let cx=(x,y)=>x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1;"
-      "return [nb.left<=9&&nb.height<200&&nb.width<=160,mb.right>=684&&mb.top<=9&&Math.abs(mb.top-nb.top)<2&&mb.height<250&&mb.width<=160&&[...document.querySelectorAll('#mebar>span,#mebar>span>*,#navb')].every(e=>e.scrollHeight<=e.clientHeight+2),B.length>=5&&B.every(r=>r.left>=nb.right&&r.right<=mb.left&&r.bottom<=320&&r.top>240),B.every((r,i)=>B.every((q,j)=>i==j||!cx(r,q))),Math.abs(NAVCY-160)<3,document.documentElement.scrollWidth<=693].join()})()",
-      r'^true,true,true,true,true,true$', vw=693, vh=320)
+      "return [nb.left<=9&&nb.height<200&&nb.width<=160,mb.right>=684&&mb.top<=9&&Math.abs(mb.top-nb.top)<2&&mb.height<250&&mb.width<=160&&[...document.querySelectorAll('#mebar>span,#mebar>span>*,#navb')].every(e=>e.scrollHeight<=e.clientHeight+2),B.length>=5&&B.every(r=>r.top>=nb.bottom&&r.top>=mb.bottom&&r.bottom<=320&&r.top>240&&(r.right<=260||r.left>=420)),B.every((r,i)=>B.every((q,j)=>i==j||!cx(r,q))),Math.abs(NAVCY-218)<3,document.documentElement.scrollWidth<=693,(()=>{let v=R(document.querySelector('#nvsp')),c=R(document.querySelector('#nvcur'));return v.top>=nb.bottom&&v.top<nb.bottom+20&&v.left<=9&&B.every(r=>!cx(r,v))&&(!c.width||c.top<20)&&document.querySelector('#van3').offsetWidth==60})()].join()})()",
+      r'^true,true,true,true,true,true,true$', vw=693, vh=320)
 
 # ---------- v8.69 ----------
 teste('LADO', '8.69', 'Navegação avisa a ~100 m se o destino fica à direita ou à esquerda (uma vez só, depois da última curva; pino em cima da rua não arrisca)', 'index.html?m=1',
