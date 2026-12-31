@@ -1,0 +1,13 @@
+name = "speed-push"
+main = "push.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# os dois valores abaixo já são públicos no index.html (não são segredo)
+[vars]
+FB_KEY = "AIzaSyAuGoIbJRJYMDq3KN93dKUbVQjWvGM8aZE"
+FB_EMAIL = "entregas@imperios.app"
+
+[[kv_namespaces]]
+binding = "PUSH"
+id = "bba8e275688644658d544d5d962e5c83"

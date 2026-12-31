@@ -1196,6 +1196,18 @@ teste('ALMOCOVIAGEM', '0.92', 'O almoço do motorista (botão) não conta no tem
       "(async()=>{await new Promise(r=>setTimeout(r,500));return window.eval(`(()=>{push=()=>{};save=()=>{};let H=36e5,now=Date.now(),z=[];S.lunch=[0,0];S.lpa=['',''];lunchLog(0,now-3*H,now-2*H);z.push(Math.round(lunchMs(0,now-4*H,now,[])/6e4),Math.round(lunchMs(0,now-H,now,[])/6e4));S.lpa=['',''];S.lunch=[now-2*H,0];z.push(Math.round(lunchMs(0,now-4*H,now,[now-H])/6e4));return z.join('|')})()`)})()",
       r'^60\|0\|60$')
 
+teste('TEMPOCLIENTE', '0.93', 'O app aprende quanto demora em cada cliente (2 visitas ou mais), o valor escrito na ficha vale mais, e isso entra no tempo da rota e na divisão', 'index.html',
+      "(async()=>{await new Promise(r=>setTimeout(r,500));return window.eval(`(()=>{push=()=>{};save=()=>{};let n=Date.now(),v=(cli,min,k)=>({cli,rua:'Rua X',num:'1',done:true,doneTs:n-k*864e5,arr:n-k*864e5-min*6e4,dep:n-k*864e5}),c={cli:'Cliente Lento',rua:'Rua X',num:'1',type:'r'},z=[];S.items=[];S.log=[v('Cliente Lento',23,1)];SVL=null;z.push(svc(c));S.log.push(v('Cliente Lento',25,2),v('Cliente Lento',21,3));SVL=null;z.push(svc(c),svc({cli:'Outro',rua:'Rua Y',num:'2',type:'r'}));CL['cliente lento']={n:'Cliente Lento',rua:'Rua X',num:'1',stop:40};z.push(svc(c));return z.join('|')})()`)})()",
+      r'^6\|23\|6\|40$')
+
+teste('AVISOPUSH', '0.93', 'App do motorista avisa o servidor a cada entrega (uma vez só, depois de 5 s, no idioma certo); o que veio de outro aparelho e o que já existia não é avisado', 'index.html?m=1',
+      "(async()=>{await new Promise(r=>setTimeout(r,500));return window.eval(`(async()=>{push=()=>{};save=()=>{};let L=[],n=Date.now(),it=(id,s)=>({id,drv:0,rua:'Rua '+id,num:'1',cli:'Cliente '+id,done:true,doneTs:n-s*1000});pushReq=async(r,c)=>{L.push(c);return{ok:true}};localStorage.removeItem('eNpS');S.log=[];S.items=[it('A',60)];await npEnviar();let z=[L.length];S.items.push(it('B',20),it('C',2),it('D',30));let had=new Set(dlvKeys());had.delete([...had].find(k=>k.startsWith('dD')));dlvChk(had);await npEnviar();await npEnviar();z.push(L.length,L[0].title,L[0].en.title,/Cliente B/.test(L[0].body));localStorage.removeItem('eNpS');return z.join('|')})()`)})()",
+      r'^0\|1\|✓ Motorista 1 entregou\|✓ Driver 1 delivered\|true$')
+
+teste('TUTMAIS', '0.93', 'Vídeo do tutorial fica na aba Mais, logo abaixo do Ask AI', 'index.html',
+      "(async()=>{let w=ms=>new Promise(r=>setTimeout(r,ms));setTab('mais');R();await w(500);let a=document.querySelector('#askb').getBoundingClientRect(),e=document.querySelector('#tutg'),t=e.getBoundingClientRect();return [e.previousElementSibling.id,t.height>40&&t.top>=a.bottom&&t.top-a.bottom<30,t.right<=320,/tutorial/i.test(e.textContent)].join('|')})()",
+      r'^askb\|true\|true\|true$', vw=320, vh=693)
+
 async def main():
     so = [a for a in sys.argv[1:] if not a.startswith('--parte=')]
     # --parte=1/4 roda só um quarto dos testes: assim dá para rodar as partes ao mesmo tempo
