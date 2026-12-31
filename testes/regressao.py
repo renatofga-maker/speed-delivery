@@ -1106,11 +1106,20 @@ teste('VANPAINEL', '8.68', 'Navegação: o painel de baixo cresce depois de abri
 DIVPT="[[-412,-190],[-690,470],[-540,520],[-380,510],[-230,465],[-175,425],[175,345],[300,350],[590,100],[270,-180],[115,-310],[-300,-475],[-620,-190],[-240,-20],[-1775,75],[3900,-160],[3300,-500],[1550,-140],[1700,2340],[200,1720],[-970,1580],[-2490,2580],[-4400,570],[-4500,460],[-4460,390],[-2960,400],[-2630,-1730],[-2860,-3120],[-600,-1690],[0,-1260]]"
 DIVJS=("(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));await w(500);return window.eval(`(()=>{push=()=>{};save=()=>{};const o=ORG(),K=Math.cos(o[0]*RD),P="+DIVPT+";"
  "let reset=()=>{S.items=P.map((p,i)=>({id:'x'+(10+i),c:[o[0]+p[1]/110574,o[1]+p[0]/(111320*K)],drv:null,type:'r',rua:'Rua Modelo '+i,num:'1'}));S.trip=[1,1];S.out=[false,false];S.hist=[];S.log=[]};"
- "let split=()=>{reset();S.items.forEach((x,i)=>{x.drv=i<14?0:1;x.rd=1})},z=[],far=d=>S.items.filter(i=>i.drv==d&&!i.done&&km(i.c,o)>1.2).length;"
- "for(const l of[0,1]){reset();S.out[l]=Date.now();optAll();z.push(far(0)>3&&far(1)>3&&S.items.every(i=>i.rd==(i.drv==l?2:1)))}"
+ "let split=()=>{reset();S.items.forEach((x,i)=>{x.drv=i<14?0:1;x.rd=1})},z=[],far=d=>S.items.filter(i=>i.drv==d&&!i.done&&km(i.c,o)>1.2).length,"
+ "regra=()=>!(S.items.some(i=>!i.done&&i.drv==0&&!isCenter(i))&&S.items.some(i=>!i.done&&i.drv==1&&isCenter(i)));"
+ "for(const l of[0,1]){reset();S.out[l]=Date.now();optAll();z.push(far(0)>0&&far(1)>3&&S.items.every(i=>i.rd==(i.drv==l?2:1)))}"
  "split();S.items[0].done=1;S.items[0].doneTs=Date.now();let a=dayEnd();optAll();z.push(dayEnd()<a-30&&S.items.every(i=>i.done||i.drv!=0||i.rd==2||+i.id.slice(1)<24));"
- "split();let before=S.items.map(i=>i.drv).join('');redivAsk();z.push(S.items.map(i=>i.drv).join('')==before,/mais cedo/.test(document.querySelector('#shT').textContent));document.querySelector('[data-sh=\"0\"]').click();z.push(far(0)>3&&far(1)>3);return z.map(Number).join('')})()`)})()")
+ "split();let before=S.items.map(i=>i.drv).join('');redivAsk();z.push(S.items.map(i=>i.drv).join('')==before,/mais cedo/.test(document.querySelector('#shT').textContent));document.querySelector('[data-sh=\"0\"]').click();z.push(far(0)>0&&far(1)>3);return z.map(Number).join('')})()`)})()")
 teste('DIVSAIU', '0.81', 'Divisão entre motoristas continua justa depois que um já saiu ou entregou (antes: centro para um, todo o resto para o outro); "Atualizar e otimizar" pergunta antes de redividir', 'index.html', DIVJS, r'^1{6}$')
+
+teste('DIVREGRA', '0.82', 'Divisão: Motorista 1 = Centro, Motorista 2 = bairros, equilibrada pelo tempo (direção + paradas): o 1 pega bairros perto quando sobra, o 2 pega a beira do Centro quando o Centro pesa; "Atualizar" oferece voltar à regra', 'index.html',
+      ("(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));await w(500);return window.eval(`(()=>{push=()=>{};save=()=>{};const o=ORG(),K=Math.cos(o[0]*RD),P="+DIVPT+";"
+ "let go=L=>{S.items=L.map((p,i)=>({id:'x'+(10+i),c:[o[0]+p[1]/110574,o[1]+p[0]/(111320*K)],drv:null,type:'r',rua:'Rua Modelo '+i,num:'1'}));S.trip=[1,1];S.out=[false,false];S.hist=[];S.log=[];optAll()},z=[],"
+ "n=(d,c)=>S.items.filter(i=>i.drv==d&&isCenter(i)==c).length,dif=()=>Math.abs(st(0).min-st(1).min);"
+ "go(P);z.push(n(0,true)==14,n(1,true)==0,n(0,false)>0,n(1,false)>0,dif()<=25);let k=S.items.map(i=>i.drv).join('');optAll();z.push(S.items.map(i=>i.drv).join('')==k);"
+ "go(P.slice(0,14).concat(P.slice(0,10).map(p=>[p[0]+40,p[1]+40]),P.slice(20,23)));z.push(n(1,true)>0,n(0,false)==0,n(1,false)==3,dif()<=25);"
+ "go(P);S.items.forEach(i=>{i.drv=brg(i)<180?0:1});redivAsk();z.push(/motorista/i.test(document.querySelector('#shT').textContent));document.querySelector('[data-sh=\"0\"]').click();z.push(n(1,true)==0&&n(0,true)==14);return z.map(Number).join('')})()`)})()"), r'^1{12}$')
 
 async def main():
     so = [a for a in sys.argv[1:] if not a.startswith('--parte=')]
