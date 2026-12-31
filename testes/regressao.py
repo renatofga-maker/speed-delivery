@@ -1102,6 +1102,16 @@ teste('VANPAINEL', '8.68', 'Navegação: o painel de baixo cresce depois de abri
       "let v=q1('#van3'),d=v.getContext('2d').getImageData(0,0,v.width,v.height).data,y1=0;for(let i=3;i<d.length;i+=4)if(d[i]>200)y1=Math.max(y1,(i-3)/4/v.width|0);let r=v.getBoundingClientRect(),vb=r.top+y1*r.height/v.height,s=q1('#navb small'),nb=R('#navb').bottom;"
       "z.push(R('#mebar').top<b0-8,NAVCY<c0-8,R('#nvcur').top>=nb&&R('#nvcur').top<nb+14&&vb<R('#mebar').top,s.textContent.endsWith('Comprido da Silva')&&s.scrollHeight<=s.clientHeight+1,!q1('.nvlab')&&!q1('#nvlabs'),R('#avb').top>=nb,R('#trb').top>=nb,document.documentElement.scrollWidth<=320);navOff();await w(200)}return z.map(Number).join('')})()", r'^1{16}$', vw=320, vh=693)
 
+# cidade inventada: 14 paradas perto da loja e 16 espalhadas em volta
+DIVPT="[[-412,-190],[-690,470],[-540,520],[-380,510],[-230,465],[-175,425],[175,345],[300,350],[590,100],[270,-180],[115,-310],[-300,-475],[-620,-190],[-240,-20],[-1775,75],[3900,-160],[3300,-500],[1550,-140],[1700,2340],[200,1720],[-970,1580],[-2490,2580],[-4400,570],[-4500,460],[-4460,390],[-2960,400],[-2630,-1730],[-2860,-3120],[-600,-1690],[0,-1260]]"
+DIVJS=("(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));await w(500);return window.eval(`(()=>{push=()=>{};save=()=>{};const o=ORG(),K=Math.cos(o[0]*RD),P="+DIVPT+";"
+ "let reset=()=>{S.items=P.map((p,i)=>({id:'x'+(10+i),c:[o[0]+p[1]/110574,o[1]+p[0]/(111320*K)],drv:null,type:'r',rua:'Rua Modelo '+i,num:'1'}));S.trip=[1,1];S.out=[false,false];S.hist=[];S.log=[]};"
+ "let split=()=>{reset();S.items.forEach((x,i)=>{x.drv=i<14?0:1;x.rd=1})},z=[],far=d=>S.items.filter(i=>i.drv==d&&!i.done&&km(i.c,o)>1.2).length;"
+ "for(const l of[0,1]){reset();S.out[l]=Date.now();optAll();z.push(far(0)>3&&far(1)>3&&S.items.every(i=>i.rd==(i.drv==l?2:1)))}"
+ "split();S.items[0].done=1;S.items[0].doneTs=Date.now();let a=dayEnd();optAll();z.push(dayEnd()<a-30&&S.items.every(i=>i.done||i.drv!=0||i.rd==2||+i.id.slice(1)<24));"
+ "split();let before=S.items.map(i=>i.drv).join('');redivAsk();z.push(S.items.map(i=>i.drv).join('')==before,/mais cedo/.test(document.querySelector('#shT').textContent));document.querySelector('[data-sh=\"0\"]').click();z.push(far(0)>3&&far(1)>3);return z.map(Number).join('')})()`)})()")
+teste('DIVSAIU', '0.81', 'Divisão entre motoristas continua justa depois que um já saiu ou entregou (antes: centro para um, todo o resto para o outro); "Atualizar e otimizar" pergunta antes de redividir', 'index.html', DIVJS, r'^1{6}$')
+
 async def main():
     so = [a for a in sys.argv[1:] if not a.startswith('--parte=')]
     # --parte=1/4 roda só um quarto dos testes: assim dá para rodar as partes ao mesmo tempo
