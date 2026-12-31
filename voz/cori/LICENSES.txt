@@ -1,0 +1,5 @@
+Cori voice (en_GB-cori-medium): rhasspy/piper-voices on Hugging Face. See LICENSE-voice.txt
+(dataset Hi-Fi TTS, CC BY 4.0, NVIDIA; recordings of Cori Samuel for LibriVox, public domain).
+piper_phonemize.js/.wasm/.data: @diffusionstudio/piper-wasm 1.0.0 (piper-phonemize, MIT;
+includes espeak-ng, GPL-3.0, source at https://github.com/espeak-ng/espeak-ng).
+ort.wasm.min.js, ort-wasm-simd.wasm: onnxruntime-web 1.18.0 (MIT, Microsoft).

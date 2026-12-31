@@ -1324,6 +1324,17 @@ table.one.per td,table.one.per th{padding:5px 3px}
 .card.dcard{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 34%,#0b1230),color-mix(in srgb,var(--c) 10%,#0b1027) 46%,#090e22)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid color-mix(in srgb,var(--c) 60%,#0b1027)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 28px -14px rgba(0,0,0,.8)!important}
 .card.dcard .dav,.card.dcard .rh>span:first-child{background:var(--c)!important;color:#fff!important}
 .card.dcard button:not(:disabled):not(.p):not(.g){background:#161d3a!important;border-color:color-mix(in srgb,var(--c) 45%,#1c2444)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.crnote{align-self:flex-start;font-size:12.5px;padding:2px 6px}
+.pcs{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px}
+.pc{border-radius:16px;padding:9px 12px 10px;background:rgba(10,16,40,.5);border:1px solid rgba(167,139,250,.28)}
+.pc h5{margin:0 0 6px;font-size:13.5px;font-weight:800;color:#c4b5fd;white-space:nowrap}
+.pc>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.pc span{display:flex;flex-direction:column;min-width:0}
+.pc small{font-size:11.5px;color:#a9b0cc}
+.pc b{font-size:16px;font-weight:800;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pc.sv{border-color:rgba(110,231,183,.5);background:rgba(16,120,90,.18)}.pc.sv h5,.pc.sv b{color:#6ee7b7}
+/* v0.86: nome comprido quebra dentro da linha e o número fica sempre à direita */
+.akr>span{flex:1 1 0;overflow-wrap:break-word}.akr>b{max-width:62%;overflow-wrap:anywhere}
 </style>
 </head><body><script>
 /* v8.15: IDIOMA DO APP (Português / English). Em inglês, o app troca os textos da tela pelo dicionário abaixo (e alguns textos com números), também nos que aparecem depois (avisos, cartões, listas). Em português nada roda: o app fica exatamente como antes. A IA responde no idioma do app. */
@@ -1423,7 +1434,7 @@ document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("
 let DB_URL="https://roteador-entregas-imperius-default-rtdb.firebaseio.com";DB_URL=DB_URL.trim().replace(/\/+$/,"");
 const TOMTOM_KEY="FzseR18MGIONvf4gvAp0BN1Wlh1TPDDT"; // opcional: chave gratuita do TomTom melhora muito a busca de endereços
 const FB_KEY="AIzaSyAuGoIbJRJYMDq3KN93dKUbVQjWvGM8aZE",FB_EMAIL="entregas@imperios.app"; // FB_KEY = chave Web do Firebase (ativa o PIN)
-const VER="0.85";try{window.Sentry&&Sentry.setTag&&Sentry.setTag("versao",VER)}catch(_){};
+const VER="0.86";try{window.Sentry&&Sentry.setTag&&Sentry.setTag("versao",VER)}catch(_){};
 const DG={err:(()=>{try{return JSON.parse(localStorage.eDiag||"[]")}catch(e){return[]}})(),gq:0,gf:0,rq:0,rf:0,oq:0,of:0,push:0,pull:0,pf:0,gps:"desligado",gpsTs:0,gpsAcc:0,gpsErr:""};
 function dErr(w,e){try{if(window.Sentry&&Sentry.captureException&&!/rede|network|fetch|offline|sync|erro no app/i.test(String(w))){let x=e instanceof Error?e:new Error(String(w)+": "+(e&&(e.message||e.status)||e));Sentry.captureException(x,{tags:{onde:String(w).slice(0,40)}})}}catch(_){}let m=e==null?"?":typeof e=="object"?(e.message||e.status||JSON.stringify(e)):String(e);DG.err.push({t:Date.now(),w,m:String(m).slice(0,200)});DG.err=DG.err.slice(-30);try{localStorage.eDiag=JSON.stringify(DG.err)}catch(_){}}
 addEventListener("error",e=>dErr("erro no app",(e.message||"")+(e.lineno?" (linha "+e.lineno+")":"")));addEventListener("unhandledrejection",e=>dErr("erro no app",e.reason));
@@ -2837,18 +2848,39 @@ const drvNm=d=>String(SHOP()["m"+(d+1)]||""),askHi=nm=>{let h=new Date().getHour
 function ansHtml(t){let B=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"),out=[],kv=[],tx=[];
  const row=([k,v])=>{let m=v.match(/^(.*?)\s*\(([^()]*)\)\.?$/),a=m&&m[1]?m[1]:v,sub=m&&m[1]?m[2]:"";return`<div class="akr"><span>${B(k)}<i class="akc">: </i></span><b>${B(a.replace(/\*\*/g,""))}</b>${sub?`<small><i class="akc"> (</i>${sub.split(/, |; /).map(x=>`<em>${B(x)}</em>`).join('<i class="akc">, </i>')}<i class="akc">)</i></small>`:""}</div>`};
  const fk=()=>{if(!kv.length)return;if(kv.length>1){ft();out.push(`<div class="akv">${kv.map(x=>row(x.p)).join('<i class="akc">\n</i>')}</div>`)}else tx.push(kv[0].l);kv=[]},ft=()=>{let x=tx.join("\n").trim();tx=[];if(x)out.push(`<div class="akt">${B(x)}</div>`)};
- for(let l of t.split("\n")){let m=l.match(/^\s*(?:[-•]\s+|\*\s+)?((?:\*\*)?[^:\n|]{2,34}?(?:\*\*)?):(?:\*\*)?\s+(\S.{0,110})$/);if(m)kv.push({l,p:[m[1].replace(/\*\*/g,""),m[2].trim()]});else{fk();tx.push(l)}}fk();
+ for(let l of t.split("\n")){let m=l.match(/^\s*(?:[-•]\s+|\*\s+)?((?:\*\*)?[^:\n|]{2,90}?(?:\*\*)?):(?:\*\*)?\s+(\S.{0,110})$/);if(m)kv.push({l,p:[m[1].replace(/\*\*/g,""),m[2].trim()]});else{fk();tx.push(l)}}fk();
  if(!out.length)return B(t);ft();return out.join("")}
 /* v0.85: quem pergunta pela onda sonora recebe a resposta falada (voz do próprio aparelho) */
 var ASKVOZ=0;
-function askHush(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}}
-/* o iPhone só deixa falar depois de um toque: uma fala vazia no próprio toque libera a resposta */
-function askPrime(){try{let u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(_){}}
-function sayTx(t,en){return String(t).replace(/\*\*|[*_#`|]/g,"").replace(/^\s*[-•]\s+/gm,"").replace(/[^\p{L}\p{N}\p{P}\p{Sc}\p{Sm}\s]/gu,"").replace(/R\$\s?([\d.]+(?:,\d+)?)/g,en?"$1 reais":"R$ $1").replace(/\n+/g,". ").replace(/([.!?:;,])\s*\./g,"$1").replace(/\s+/g," ").trim()}
+function askHush(){ASKT++;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){}try{CRW&&CRW.postMessage({t:"stop",turn:ASKT})}catch(_){}CRS.forEach(x=>{try{x.stop()}catch(_){}});CRS=[];try{navigator.audioSession&&(navigator.audioSession.type="auto")}catch(_){}}
+/* o iPhone só deixa falar depois de um toque: uma fala vazia e o som ligado no próprio toque liberam a resposta */
+function askPrime(){try{let u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(_){}try{crCtx()}catch(_){}}
+/* v0.86: CORI de verdade para respostas em inglês — a voz roda no próprio celular (voz/cori), baixada uma vez */
+var ASKT=1,CRW=null,CRX=null,CRS=[],CRN=0,CRL=null;
+function crCtx(){if(!CRX){let C=window.AudioContext||window.webkitAudioContext;if(!C)return null;CRX=new C()}if(CRX.state!="running")CRX.resume().catch(()=>{});return CRX}
+function crNote(m){let c=$("#askmsgs");if(!m){CRL&&CRL.remove();CRL=null;return}if(!c)return;if(!CRL||!CRL.isConnected){CRL=document.createElement("div");CRL.className="mu crnote";c.appendChild(CRL)}CRL.textContent=m}
+function crWorker(){if(CRW)return CRW;CRW=new Worker("voz/cori/cori.js");CRW.onmessage=e=>{let d=e.data;
+  if(d.t=="progress"){if(d.p<100&&!localStorage.eCoriOk)crNote(daL("Baixando a voz da Cori… ","Downloading Cori's voice… ")+d.p+"%")}
+  else if(d.t=="ready"){localStorage.eCoriOk="1";crNote("")}
+  else if(d.t=="audio"&&d.turn==ASKT){localStorage.eCoriOk="1";crNote("");let x=crCtx();if(!x)return;try{navigator.audioSession&&(navigator.audioSession.type="playback")}catch(_){}
+   let buf=x.createBuffer(1,d.pcm.length,d.rate);buf.getChannelData(0).set(d.pcm);let n=x.createBufferSource(),g=x.createGain();g.gain.value=2;n.buffer=buf;n.connect(g);g.connect(x.destination);CRN=Math.max(CRN,x.currentTime+.05);n.start(CRN);CRN+=buf.duration+.15;CRS.push(n)}
+  else if(d.t=="error"){crFail(d.m)}};
+ CRW.onerror=e=>crFail(e.message);return CRW}
+var CRP=null;
+function crFail(m){crNote("");try{CRW.terminate()}catch(_){}CRW=null;dErr("voz da Cori",m||"erro");if(CRP){let p=CRP;CRP=null;devSay(p,true)}}
+function crSay(parts){CRP=parts;CRS=[];CRN=0;crCtx();crWorker().postMessage({t:"say",turn:ASKT,parts})}
+function crAsk(then){sheet(daL("Ouvir as respostas em inglês com a voz da Cori? Baixa 93 MB uma vez: use o Wi-Fi.","Hear English answers in Cori's voice? It downloads 93 MB once: use Wi-Fi."),[{l:daL("Baixar a Cori","Download Cori"),v:1,st:"border-color:#1eb076"},{l:daL("Agora não (voz do celular)","Not now (phone's voice)"),v:0}],v=>{localStorage.eCori=+v?"1":"0";if(+v){askPrime()}then()})}
+function sayTx(t,en){let x=String(t).replace(/\*\*|[*_#`|]/g,"").replace(/^\s*[-•]\s+/gm,"").replace(/[^\p{L}\p{N}\p{P}\p{Sc}\p{Sm}\s]/gu,"");
+ if(en)x=x.replace(/R\$\s?(\d[\d.]*)(?:,(\d\d))?/g,(m,i,c)=>i.replace(/\./g,"")+" reais"+(c&&c!="00"?" and "+c+" centavos":"")).replace(/(\d),(\d)/g,"$1.$2").replace(/(\d)\s?km\b/g,"$1 kilometres").replace(/(\d)\s?min\b/g,"$1 minutes");
+ return x.replace(/\n+/g,". ").replace(/([.!?:;,])\s*\./g,"$1").replace(/\s+/g," ").trim()}
 function sayVoice(en){try{let V=speechSynthesis.getVoices()||[],L=x=>String(x.lang||"").replace("_","-").toLowerCase();for(let w of en?["en-gb","en"]:["pt-br","pt"]){let A=V.filter(x=>L(x).startsWith(w));if(!A.length)continue;for(let re of en?[/fiona/i,/kate/i,/serena/i,/martha|stephanie|sonia|libby/i,/female/i]:[/luciana/i,/francisca|fernanda|female|feminina/i]){let v=A.find(x=>re.test(x.name||""));if(v)return v}return A[0]}}catch(_){}return null}
-function askSay(t,q){if(!window.speechSynthesis)return;try{let en=(qLang(q)||qLang(t)||LANG)=="en",x=sayTx(t,en);if(!x)return;if(x.length>700){let k=x.lastIndexOf(". ",700);x=x.slice(0,k>200?k+1:700)+(en?" The rest is on the screen.":" O resto está na tela.")}
- askHush();let v=sayVoice(en);/* frases curtas: o iPhone corta falas muito longas */
- for(let p of x.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]+|$)(?:\s+|$)?/g)||[x]){if(!p.trim())continue;let u=new SpeechSynthesisUtterance(p.trim());u.lang=en?"en-GB":"pt-BR";if(v)try{u.voice=v}catch(_){}u.rate=1;speechSynthesis.speak(u)}}catch(e){dErr("resposta falada",e)}}
+function sayParts(x){return x.split(/(?<=[.!?])\s+/).map(p=>p.trim()).filter(Boolean)}
+function devSay(parts,en){if(!window.speechSynthesis)return;try{let v=sayVoice(en);for(let p of parts){let u=new SpeechSynthesisUtterance(p);u.lang=en?"en-GB":"pt-BR";if(v)try{u.voice=v}catch(_){}u.rate=1;speechSynthesis.speak(u)}}catch(e){dErr("resposta falada",e)}}
+function askSay(t,q){try{let en=(qLang(q)||qLang(t)||LANG)=="en",x=sayTx(t,en);if(!x)return;if(x.length>700){let k=x.lastIndexOf(". ",700);x=x.slice(0,k>200?k+1:700)+(en?" The rest is on the screen.":" O resto está na tela.")}
+ askHush();let parts=sayParts(x),cori=en&&typeof Worker!="undefined"&&typeof WebAssembly!="undefined";
+ /* frases curtas: o iPhone corta falas muito longas, e a Cori começa a falar já na primeira */
+ if(cori&&localStorage.eCori==null){crAsk(()=>askSay(t,q));return}
+ if(cori&&localStorage.eCori=="1")crSay(parts);else devSay(parts,en)}catch(e){dErr("resposta falada",e)}}
 function askAns(w,t){t=String(t);let p=t.replace(/\*\*(.+?)\*\*/g,"$1"),h=ansHtml(t),card=h.includes('class="akv"');w.classList.toggle("wide",card);w.innerHTML=h+'<button class="bcp" type="button">📋 Copiar</button>';w.querySelector(".bcp").onclick=()=>cpTxt(p)}
 function askB(kind,html){let m=$("#askmsgs");if(!m)return null;let d=document.createElement("div");d.className="bub "+kind;d.innerHTML=html;m.appendChild(d);setTimeout(()=>{let o=$("#rpb")||$("#rpp");if(o)o.scrollTop=o.scrollHeight},30);return d}
 const LOCEN={"sem local":"no place","salvo à mão (pino / Estou aqui)":"saved by hand (pin / I'm here)","ponto conferido":"checked point","memória de endereços":"address memory","rua dos Correios, posição não confirmada":"Correios street, position not confirmed","cadastro IBGE":"IBGE records","aproximado pelo mapa":"approximate, from the map","mapa (TomTom)":"map (TomTom)"};
@@ -2895,10 +2927,11 @@ async function aiPerShow(w,r,en){let L=(p,e)=>en?e:p,nf=v=>v.toFixed(1).replace(
  let D=await perDays(r.a,r.z);if(!D.length){let x=L("Nenhuma viagem de ","No trips from ")+perBr(r.a)+L(" a "," to ")+perBr(r.z)+".";w.innerHTML=esc(x);return x}
  let nt=D.reduce((x,p)=>x+p.T.length,0),np=D.reduce((x,p)=>x+p.A.length,0),last=null,mode=0,day=0;
  let draw=w._draw=()=>{if(!last)return;let f=(S.cfg&&S.cfg.fuel)||{},g=fuR(),lit=+f.k>0,a=last.a,b=last.b,dk=a.km-b.km,dm=Math.round(a.min)-Math.round(b.min),sg=(v,x)=>v<0?"+"+x:x,
-  cols=km=>(lit?`<td>${nf(fuL(km))} L</td>`:"")+(g?`<td>${money(km*g)}</td>`:""),row=(n,x)=>`<tr><td>${n}</td><td>${nf(x.km)}</td><td>${hmT(Math.round(x.min))}</td>${cols(x.km)}</tr>`,
+  /* v0.86: em blocos, não em tabela — na tela estreita os nomes saíam uma letra por linha */
+  cell=(l,v)=>`<span><small>${l}</small><b>${v}</b></span>`,row=(n,km,t,lt,m,c)=>`<div class="pc${c?" sv":""}"><h5>${n}</h5><div>${cell("Km",km)}${cell(L("Tempo","Time"),t)}${lit?cell(L("Litros","Litres"),lt):""}${g?cell(L("Gasolina","Fuel"),m):""}</div></div>`,one=(n,x)=>row(n,nf(x.km),hmT(Math.round(x.min)),lit?nf(fuL(x.km))+" L":"",g?money(x.km*g):""),
   inp=(k,l,ph,mode_)=>`<label>${l}<input data-fu="${k}" ${mode_} autocomplete="off" placeholder="${ph}" value="${esc(k=="v"?f.v||"":f[k]?String(f[k]).replace(".",en?".":","):"")}"></label>`;
   w.innerHTML=`<b>${esc(perName(r,en))}</b> · ${perBr(r.a).slice(0,5)} – ${perBr(r.z).slice(0,5)}<br><span class="mu">${np} ${L("entregas","deliveries")} · ${D.length} ${L("dias","days")} · ${nt} ${L("viagens","trips")}${f.v?" · "+esc(f.v):""}</span>
-  <table class="one g per"><tr><th></th><th>Km</th><th>${L("Tempo","Time")}</th>${lit?`<th>${L("Litros","Litres")}</th>`:""}${g?`<th>${L("Gasolina","Fuel")}</th>`:""}</tr>${row(L("Como foi","As it was"),a)}${row(L("1 viagem por dia","1 trip a day"),b)}<tr class="sv"><td>${dk>=0?L("Economia","Saving"):L("A mais","Extra")}</td><td>${sg(dk,nf(Math.abs(dk)))}</td><td>${sg(dm,hmT(Math.abs(dm)))}</td>${lit?`<td>${sg(dk,nf(fuL(Math.abs(dk)))+" L")}</td>`:""}${g?`<td>${sg(dk,money(Math.abs(dk)*g))}</td>`:""}</tr></table>
+  <div class="pcs">${one(L("Como foi","As it was"),a)}${one(L("1 viagem por dia","1 trip a day"),b)}${row(dk>=0?L("Economia","Saving"):L("A mais","Extra"),sg(dk,nf(Math.abs(dk))),sg(dm,hmT(Math.abs(dm))),lit?sg(dk,nf(fuL(Math.abs(dk)))+" L"):"",g?sg(dk,money(Math.abs(dk)*g)):"",1)}</div>
   <p class="mu">${L("Média por dia: ","Average per day: ")}${nf(a.km/D.length)} km · ${nf(np/D.length)} ${L("entregas","deliveries")}.<br>${mode==1?L("Pelas ruas, sem trânsito.","By road, without traffic."):mode==2?L("Estimativa em linha reta.","Straight-line estimate."):L("⏳ Calculando pelas ruas"+(day?"… dia "+day+" de "+D.length:"…"),"⏳ Calculating by road"+(day?"… day "+day+" of "+D.length:"…"))} ${L("Inclui o tempo em cada parada. A viagem única junta tudo do dia num carro só, sem considerar espaço nem horário-limite.","Includes the time at each stop. The single trip puts the whole day in one car and ignores space and time limits.")}</p>
   <div class="fuf">${g?"":`<p class="mu">${L("⛽ Preencha para ver litros e dinheiro.","⛽ Fill this in to see litres and money.")}</p>`}${inp("v",L("Carro de entrega","Delivery car"),L("ex.: Fiorino","e.g. small van"),'maxlength="40"')}${inp("p",L("Preço do litro","Price per litre"),en?"0.00":"0,00",'inputmode="decimal"')}${inp("k",L("Km por litro","Km per litre"),"0",'inputmode="decimal"')}</div>`};
  await new Promise(done=>{perCalc(D,()=>w.isConnected,(t,m,k)=>{if(t)last=t;if(m=='p')day=k;else mode=m;draw();if(m===1||m===2)done()}).then(done,done)});
@@ -4368,5 +4401,5 @@ function lojaOpen(){let sp=SHOP(),pt=null,v=x=>esc(x||""),F=(id,l,val,m)=>`<labe
   let done=()=>{S.cfg.shop=d;if(pt)S.cfg.org=pt;save();if(pt){try{optAll();save()}catch(_){}}try{R()}catch(_){}try{drawMap()}catch(_){}rpClose();toast(daL("✓ Loja salva.","✓ Business saved."))};
   if(pt)sheet(daL("Mudar o ponto de partida de todos os motoristas para onde você está agora?","Move every driver's starting point to where you are now?"),[{l:daL("Sim, mudar","Yes, move it"),v:1,st:"border-color:#1eb076"},{l:daL("Não","No"),v:0}],y=>{if(+y)done()});else done()}}
 /* v0.83: engrenagem = escolher o idioma (e, na loja, ajustes e backup) */
-$("#gear").onclick=()=>{let o=(c,l)=>({l:(LANG==c?"✓ ":"")+l,v:c,st:"border-color:"+(LANG==c?"#8a5cf6":"#5794f7")});sheet(daL("Escolher idioma","Choose language"),[o("pt","Português"),o("en","English"),...(DMd==null?[{l:daL("🏪 Minha loja","🏪 My business"),v:"loja"},{l:daL("⚙️ Ajustes e backup","⚙️ Settings and backup"),v:"aj"}]:[])],v=>{if(v=="aj")ajGo();else if(v=="loja")lojaOpen();else{let b=document.querySelector('.langsw [data-lang="'+v+'"]');if(b)b.click()}})};
+$("#gear").onclick=()=>{let o=(c,l)=>({l:(LANG==c?"✓ ":"")+l,v:c,st:"border-color:"+(LANG==c?"#8a5cf6":"#5794f7")});sheet(daL("Escolher idioma","Choose language"),[o("pt","Português"),o("en","English"),...(DMd==null?[{l:daL("🔊 Voz da Cori: ","🔊 Cori's voice: ")+(localStorage.eCori=="1"?daL("ligada","on"):daL("desligada","off")),v:"cori"},{l:daL("🏪 Minha loja","🏪 My business"),v:"loja"},{l:daL("⚙️ Ajustes e backup","⚙️ Settings and backup"),v:"aj"}]:[])],v=>{if(v=="cori"){if(localStorage.eCori=="1"){localStorage.eCori="0";askHush();toast(daL("Voz da Cori desligada.","Cori's voice off."))}else crAsk(()=>{if(localStorage.eCori=="1"){crWorker().postMessage({t:"load",turn:ASKT});toast(daL("Baixando a voz da Cori. Deixe o app aberto.","Downloading Cori's voice. Keep the app open."))}})}else if(v=="aj")ajGo();else if(v=="loja")lojaOpen();else{let b=document.querySelector('.langsw [data-lang="'+v+'"]');if(b)b.click()}})};
 </script></body></html>
